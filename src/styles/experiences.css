@@ -1,0 +1,1617 @@
+/* ---------- Command Center and Solution Studio ---------- */
+
+:root {
+  --mint-wash: rgba(163, 255, 203, 0.07);
+  --mint-line: rgba(163, 255, 203, 0.38);
+  --blue-wash: rgba(121, 169, 255, 0.07);
+  --mono-label: 11.5px var(--mono);
+}
+
+:root[data-theme='light'] {
+  --mint-wash: rgba(22, 139, 99, 0.07);
+  --mint-line: rgba(22, 139, 99, 0.4);
+  --blue-wash: rgba(71, 120, 208, 0.07);
+}
+
+.command-page,
+.studio-page {
+  min-width: 0;
+}
+
+/* --- Digital universe --- */
+
+.universe-head,
+.console-head,
+.command-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 8%;
+  align-items: end;
+  padding: 52px 0 34px;
+}
+
+.universe-head h2,
+.console-head h2,
+.command-next h2,
+.studio-intro-grid h2 {
+  margin: 0;
+  font-size: clamp(39px, 5.2vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  font-weight: 500;
+}
+
+.universe-head p,
+.console-head p,
+.command-next p,
+.studio-intro-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.8;
+  max-width: 440px;
+}
+
+.universe-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(16px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, var(--surface-2), var(--bg));
+  padding: clamp(16px, 2.4vw, 30px);
+}
+
+.universe-map {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+  margin: auto;
+  min-width: 0;
+}
+
+.universe-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.universe-ring {
+  fill: none;
+  stroke: var(--mint-line);
+  stroke-width: 0.18;
+  stroke-dasharray: 1.2 2.2;
+  opacity: 0.7;
+  transform-origin: 50% 50%;
+  animation: universeSpin 90s linear infinite;
+}
+
+.universe-ring.is-inner {
+  stroke: rgba(121, 169, 255, 0.32);
+  stroke-dasharray: none;
+  opacity: 0.5;
+}
+
+.universe-lines line {
+  stroke: var(--mint-line);
+  stroke-width: 0.22;
+  opacity: 0.45;
+  transition: opacity 0.3s ease, stroke-width 0.3s ease;
+}
+
+.universe-lines line.is-active {
+  stroke: var(--mint);
+  stroke-width: 0.45;
+  opacity: 1;
+}
+
+.universe-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(92px, 24%, 128px);
+  aspect-ratio: 1;
+  border: 1px solid var(--mint-line);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  background: radial-gradient(circle, var(--mint-wash), transparent 72%);
+}
+
+.universe-core span {
+  color: var(--mint);
+  font-size: 17px;
+}
+
+.universe-core b {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+}
+
+.universe-core small {
+  font: 8px var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.universe-node {
+  position: absolute;
+  left: var(--nx);
+  top: var(--ny);
+  transform: translate(-50%, -50%);
+  width: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.universe-node svg {
+  color: var(--mint);
+}
+
+.universe-node span {
+  letter-spacing: 0.03em;
+}
+
+.universe-node:hover,
+.universe-node:focus-visible {
+  border-color: var(--mint-line);
+  color: var(--text);
+}
+
+.universe-node.is-active {
+  border-color: var(--mint);
+  color: var(--text);
+  background: var(--mint-wash);
+  box-shadow: 0 0 0 3px var(--mint-wash);
+}
+
+.universe-panel {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(16px, 2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.universe-panel h3 {
+  margin: 0;
+  font-size: clamp(23px, 2.6vw, 31px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+
+.universe-panel > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.universe-block {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.universe-label,
+.studio-label {
+  display: block;
+  font: var(--mono-label);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.universe-block ul,
+.studio-caps,
+.studio-measures,
+.studio-result-block ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.universe-block li a,
+.studio-caps a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  font-size: 13px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s ease;
+  overflow-wrap: anywhere;
+}
+
+.universe-block li a svg:first-child,
+.studio-caps a svg:first-child {
+  color: var(--mint);
+  flex: none;
+}
+
+.universe-block li a svg:last-child,
+.studio-caps a svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  flex: none;
+}
+
+.universe-block li a:hover,
+.studio-caps a:hover {
+  color: var(--mint);
+}
+
+.universe-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.universe-links a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--mint);
+  line-height: 1.5;
+}
+
+.universe-links a svg {
+  flex: none;
+}
+
+.universe-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* --- Catalogue console --- */
+
+.console-totals {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.console-totals > div {
+  padding: 17px 14px 17px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.console-totals > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+
+.console-totals strong {
+  font-size: clamp(25px, 2.8vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.console-totals span {
+  font: 10.5px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.console-shell {
+  margin-top: 26px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  display: grid;
+  grid-template-columns: minmax(0, 0.32fr) minmax(0, 0.68fr);
+  min-width: 0;
+}
+
+.console-side {
+  padding: 18px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.console-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.console-tabs button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  padding: 10px 11px;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.console-tabs button b {
+  font: 10.5px var(--mono);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 2px 5px;
+}
+
+.console-tabs button:hover {
+  color: var(--text);
+  background: var(--mint-wash);
+}
+
+.console-tabs button.is-active {
+  background: var(--mint-wash);
+  color: var(--mint);
+  box-shadow: inset 2px 0 var(--mint);
+}
+
+.console-tabs button.is-active b {
+  color: var(--mint);
+  border-color: var(--mint-line);
+}
+
+.console-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  color: var(--muted);
+}
+
+.console-search:focus-within {
+  border-color: var(--mint);
+}
+
+.console-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.console-search input::placeholder {
+  color: var(--muted);
+}
+
+.console-side-note {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.console-side-note span {
+  color: var(--mint);
+  margin-right: 5px;
+}
+
+.console-main {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  min-height: 350px;
+  min-width: 0;
+}
+
+.console-list {
+  max-height: 400px;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+
+.console-row {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  text-align: left;
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.console-row span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.console-row small {
+  display: block;
+  margin-top: 4px;
+  font: 10.5px var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.console-row:hover {
+  background: var(--mint-wash);
+}
+
+.console-row.is-active {
+  background: var(--mint-wash);
+  box-shadow: inset 2px 0 var(--mint);
+}
+
+.console-empty {
+  padding: 18px 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.console-readout {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.console-readout h3 {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 25px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.console-readout p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.console-readout .text-link {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--mint);
+}
+
+.command-next {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  gap: 5%;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) auto;
+}
+
+.command-next .button {
+  flex: none;
+}
+
+/* --- Solution Studio --- */
+
+.studio-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 8%;
+  align-items: end;
+  padding: 52px 0 0;
+}
+
+.studio-intro-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio-disclaimer {
+  font-size: 12.5px !important;
+  border-left: 2px solid var(--mint-line);
+  padding-left: 11px;
+}
+
+.studio-stepper {
+  list-style: none;
+  margin: 38px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.studio-stepper button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 2px 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: 12px 10px 12px 0;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.studio-stepper button > span {
+  grid-row: span 2;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 11px var(--mono);
+}
+
+.studio-stepper button b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.studio-stepper button small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.studio-stepper button.is-active {
+  color: var(--mint);
+  border-bottom-color: var(--mint);
+}
+
+.studio-stepper button.is-active > span {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: var(--mint-wash);
+}
+
+.studio-stepper button.is-active b {
+  color: var(--text);
+}
+
+.studio-stepper button.is-done > span {
+  border-color: var(--mint-line);
+  color: var(--mint);
+}
+
+.studio-step,
+.studio-blueprint {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.7fr);
+  gap: 5%;
+  align-items: start;
+  padding-top: 44px;
+}
+
+.studio-blueprint {
+  display: block;
+}
+
+.studio-step-main {
+  min-width: 0;
+}
+
+.studio-step-head h3 {
+  margin: 12px 0 10px;
+  font-size: clamp(27px, 3.2vw, 40px);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+}
+
+.studio-step-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.75;
+  max-width: 620px;
+}
+
+.studio-question {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 26px 0 0;
+  padding: 18px 0 0;
+  min-width: 0;
+}
+
+.studio-question legend {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.studio-question > small {
+  display: block;
+  margin: 6px 0 13px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.studio-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.studio-options button {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.studio-options button > span {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.studio-options button:hover {
+  border-color: var(--mint-line);
+  color: var(--text);
+}
+
+.studio-options button.is-selected {
+  border-color: var(--mint);
+  color: var(--text);
+  background: var(--mint-wash);
+}
+
+.studio-options button.is-selected > span {
+  border-color: var(--mint);
+  background: var(--mint);
+  box-shadow: inset 0 0 0 3px var(--bg);
+}
+
+.studio-result,
+.studio-summary {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 96px;
+  min-width: 0;
+}
+
+.studio-result h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+.studio-result > p,
+.studio-summary > p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.studio-result .button {
+  margin-top: 4px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.studio-result-block {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+}
+
+.studio-result-block > span {
+  display: block;
+  font: var(--mono-label);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.studio-result-block li {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+  padding: 3px 0;
+}
+
+.studio-result-block li svg {
+  color: var(--mint);
+  flex: none;
+  margin-top: 2px;
+}
+
+.studio-result-block p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.studio-result-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--muted);
+}
+
+.studio-result-empty svg {
+  color: var(--mint);
+}
+
+.studio-result-empty p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.studio-result-empty small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.studio-rule-note {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.studio-rule-wide {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  max-width: 760px;
+}
+
+.studio-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0 0;
+}
+
+.studio-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  font: 11px var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.studio-field select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 11px 10px;
+  font: 13px 'Manrope', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.studio-field select:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.studio-context {
+  margin-top: 18px;
+  border-left: 2px solid var(--mint-line);
+  padding: 2px 0 2px 13px;
+}
+
+.studio-context p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.studio-solution {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  padding: 22px;
+}
+
+.studio-solution h3 {
+  margin: 10px 0 8px;
+  font-size: clamp(23px, 2.6vw, 31px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+.studio-solution > p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+.studio-solution .studio-focus {
+  margin-top: 10px;
+  color: var(--text-2);
+}
+
+.studio-focus b {
+  color: var(--mint);
+  font-weight: 500;
+}
+
+.studio-solution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.studio-solution-grid > div {
+  min-width: 0;
+}
+
+.studio-measures {
+  gap: 7px;
+}
+
+.studio-measures li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.studio-measures li::before {
+  content: '✳';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--mint);
+  font-size: 9px;
+}
+
+.studio-small {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.studio-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.studio-summary dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.studio-summary dt {
+  font: 10.5px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.studio-summary dd {
+  margin: 0;
+  font-size: 12.5px;
+  text-align: right;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.studio-summary .text-link {
+  color: var(--mint);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* --- Blueprint generator --- */
+
+.studio-types {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  margin: 24px 0;
+}
+
+.studio-types button {
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text-2);
+  padding: 11px 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.studio-types b {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.studio-types small {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.studio-types button:hover {
+  border-color: var(--mint-line);
+}
+
+.studio-types button.is-active {
+  border-color: var(--mint);
+  background: var(--mint-wash);
+}
+
+.studio-types button.is-active small {
+  color: var(--text-2);
+}
+
+.blueprint-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.65fr);
+  gap: 3%;
+  align-items: start;
+}
+
+.blueprint-stage {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 18px;
+  min-width: 0;
+}
+
+.blueprint-context {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font: 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.blueprint-layers {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+}
+
+.blueprint-layer {
+  position: relative;
+}
+
+.blueprint-layer > button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  padding: 11px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.blueprint-layer > button:hover {
+  border-color: var(--mint-line);
+}
+
+.blueprint-index {
+  font: 10.5px var(--mono);
+  color: var(--mint);
+}
+
+.blueprint-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.blueprint-name b {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.blueprint-name small {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.blueprint-count {
+  font: 10px var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.blueprint-arrow {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.blueprint-layer.is-open > button {
+  border-color: var(--mint-line);
+  background: var(--mint-wash);
+}
+
+.blueprint-layer.is-open .blueprint-arrow {
+  transform: rotate(45deg);
+  color: var(--mint);
+}
+
+.blueprint-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.blueprint-layer.is-open .blueprint-panel {
+  grid-template-rows: 1fr;
+}
+
+.blueprint-panel > div {
+  overflow: hidden;
+}
+
+.blueprint-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 13px 2px 2px;
+}
+
+.blueprint-items > div {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.blueprint-items b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.blueprint-items small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.blueprint-guardrail {
+  margin: 11px 0 13px;
+  border-left: 2px solid var(--mint);
+  padding-left: 10px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.blueprint-guardrail span {
+  font: 9.5px var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--mint);
+  margin-right: 5px;
+}
+
+.blueprint-connector {
+  display: flex;
+  justify-content: center;
+  height: 16px;
+  position: relative;
+}
+
+.blueprint-connector i {
+  width: 1px;
+  height: 100%;
+  background: var(--line-strong);
+}
+
+.blueprint-connector i::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 4px;
+  margin-left: -1.5px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--mint);
+  animation: blueprintPulse 2.4s ease-in-out infinite;
+}
+
+.blueprint-stream {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font: 9.5px var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.blueprint-stream i {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.blueprint-stream i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 26px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--mint));
+  animation: blueprintStream 3.6s linear infinite;
+}
+
+.blueprint-aside {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  position: sticky;
+  top: 96px;
+}
+
+.blueprint-aside > p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.blueprint-aside-block {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+}
+
+.blueprint-aside-block p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.blueprint-aside .button {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.blueprint-back {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 12.5px;
+  align-self: flex-start;
+}
+
+.blueprint-path {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.blueprint-path-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.blueprint-path-head p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 330px;
+}
+
+.blueprint-path ol {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.blueprint-path li {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.blueprint-path li > span {
+  font: 10px var(--mono);
+  color: var(--mint);
+}
+
+.blueprint-path li b {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.blueprint-path li small {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@keyframes universeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blueprintPulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes blueprintStream {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(560px);
+  }
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 1080px) {
+  .studio-types {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .blueprint-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .blueprint-aside {
+    position: static;
+  }
+
+  .blueprint-path ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .universe-head,
+  .console-head,
+  .command-next {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 40px 0 26px;
+  }
+
+  .universe-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .universe-map {
+    max-width: 440px;
+  }
+
+  .universe-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 18px 0 0;
+  }
+
+  .console-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .console-side {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .console-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 4px;
+    padding-bottom: 3px;
+  }
+
+  .console-tabs button {
+    flex: none;
+    width: auto;
+    gap: 7px;
+    border: 1px solid var(--line);
+  }
+
+  .console-tabs button.is-active {
+    box-shadow: none;
+    border-color: var(--mint-line);
+  }
+
+  .console-search {
+    max-width: 340px;
+  }
+
+  .console-main {
+    grid-template-columns: 1fr;
+  }
+
+  .console-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    max-height: 250px;
+  }
+
+  .command-next {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 40px;
+  }
+
+  .studio-step {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .studio-result,
+  .studio-summary {
+    position: static;
+  }
+
+  .studio-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .universe-map {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    max-width: none;
+  }
+
+  .universe-lines,
+  .universe-core {
+    display: none;
+  }
+
+  .universe-node {
+    position: static;
+    transform: none;
+    width: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 10px 11px;
+    gap: 8px;
+    font-size: 11.5px;
+    background: var(--bg);
+  }
+
+  .console-totals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .console-totals > div:nth-child(4) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .console-totals > div:nth-child(n + 4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .studio-stepper {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .studio-stepper button {
+    padding: 9px 0;
+  }
+
+  .studio-solution-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .studio-options {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .blueprint-items {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .blueprint-path ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+}
+
+@media (max-width: 430px) {
+  .console-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .console-totals > div:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .console-totals > div:nth-child(even) {
+    border-left: 1px solid var(--line);
+    padding-left: 12px;
+  }
+
+  .console-totals > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .blueprint-layer > button {
+    grid-template-columns: 26px minmax(0, 1fr) 16px;
+  }
+
+  .blueprint-count {
+    display: none;
+  }
+
+  .blueprint-path ol {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-solution {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .universe-ring,
+  .blueprint-connector i::after,
+  .blueprint-stream i::after {
+    animation: none !important;
+  }
+
+  .blueprint-panel,
+  .universe-node,
+  .studio-options button {
+    transition: none !important;
+  }
+}

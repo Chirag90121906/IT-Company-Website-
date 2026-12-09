@@ -1,0 +1,1 @@
+function e(){return typeof window<`u`&&window.matchMedia(`(prefers-reduced-motion: reduce)`).matches}function t(){return typeof window<`u`&&window.matchMedia(`(pointer: fine)`).matches}export{e as n,t};

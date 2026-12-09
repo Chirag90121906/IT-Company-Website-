@@ -1,0 +1,51 @@
+/* Reusable premium image hover treatment.
+   Uses the independent `scale` property so it composes with GSAP parallax
+   transforms instead of fighting them, and never changes layout. */
+
+.media-zoom {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.media-zoom img {
+  transform-origin: center 55%;
+  transition:
+    scale 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 0.55s ease,
+    opacity 0.4s ease;
+  will-change: scale;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .media-zoom:hover img,
+  .media-zoom:focus-within img {
+    scale: 1.06;
+    filter: brightness(1.04) saturate(1.04);
+  }
+
+  .media-zoom-subtle:hover img,
+  .media-zoom-subtle:focus-within img {
+    scale: 1.05;
+  }
+}
+
+/* Touch screens get a restrained press response instead of a hover zoom. */
+@media (hover: none) {
+  .media-zoom:active img {
+    scale: 1.02;
+    transition-duration: 0.2s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-zoom img {
+    transition: none;
+  }
+
+  .media-zoom:hover img,
+  .media-zoom:focus-within img,
+  .media-zoom:active img {
+    scale: 1;
+    filter: none;
+  }
+}

@@ -1,0 +1,16 @@
+.ai
+.agents
+.cloud-attachments
+.cursor
+.formatter
+.freebuff
+.github
+.vercel
+docs
+scripts
+supabase
+dist
+node_modules
+*.md
+.env
+.env.*

@@ -1,0 +1,346 @@
+/* ---------- Innovation Lab: digital twin and FinTech simulations ---------- */
+
+.lab-demo-wide {
+  min-width: 0;
+}
+
+.twin-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 14px;
+}
+
+.twin-flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0 16px;
+}
+
+.twin-node {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.twin-node > span {
+  font: 9.5px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.twin-node > b {
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.twin-node > i {
+  position: absolute;
+  z-index: 1;
+  right: -6px;
+  top: 50%;
+  width: 6px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.twin-node > i::after {
+  content: '›';
+  position: absolute;
+  right: -1px;
+  top: -8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.twin-node.is-active {
+  border-color: var(--mint-line);
+  background: var(--mint-wash);
+}
+
+.twin-node.is-active > span,
+.twin-node.is-active > b {
+  color: var(--mint);
+}
+
+.twin-readouts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.twin-readouts > div {
+  border: 1px solid var(--line);
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.twin-readouts span {
+  font: 10px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.twin-readouts strong {
+  font-size: clamp(20px, 2.3vw, 27px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.twin-readouts small {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.twin-lenses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.twin-lenses > div {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.twin-lenses b {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.twin-lenses small {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.twin-lenses > div.is-focus {
+  border-top-color: var(--mint);
+}
+
+.twin-lenses > div.is-focus b {
+  color: var(--mint);
+}
+
+.twin-flow + .twin-readouts + .twin-lenses + .lab-caption,
+.twin-controls + .twin-flow + .twin-readouts + .twin-lenses + .lab-caption {
+  margin-top: 12px;
+}
+
+/* --- Payment simulation --- */
+
+.fin-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 4px;
+}
+
+.fin-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.fin-toggles label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.fin-toggles input {
+  accent-color: var(--mint);
+  width: 14px;
+  height: 14px;
+}
+
+.fin-flow {
+  margin-top: 16px;
+}
+
+.fin-flow .lab-flow-step {
+  background: var(--surface-2);
+  min-height: 58px;
+}
+
+.fin-flow .lab-flow-step b {
+  overflow-wrap: anywhere;
+}
+
+.fin-readout {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+  display: grid;
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.fin-readout span {
+  font: 10px var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.fin-readout b {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.fin-readout small {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.fin-outcome {
+  margin-top: 11px;
+  border: 1px solid var(--mint-line);
+  background: var(--mint-wash);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fin-outcome > span {
+  font: 9.5px var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.fin-outcome > b {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mint);
+}
+
+.fin-outcome > b.is-review {
+  color: var(--blue);
+}
+
+.fin-outcome > small {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* --- Light theme --- */
+
+:root[data-theme='light'] .twin-node,
+:root[data-theme='light'] .twin-readouts > div,
+:root[data-theme='light'] .fin-flow .lab-flow-step {
+  background: #ffffff;
+  border-color: #e5e7eb;
+}
+
+:root[data-theme='light'] .twin-node.is-active {
+  background: rgba(22, 139, 99, 0.06);
+  border-color: rgba(22, 139, 99, 0.4);
+}
+
+:root[data-theme='light'] .twin-node > b,
+:root[data-theme='light'] .twin-readouts strong,
+:root[data-theme='light'] .fin-readout b {
+  color: #111827;
+}
+
+:root[data-theme='light'] .twin-readouts span,
+:root[data-theme='light'] .twin-readouts small,
+:root[data-theme='light'] .twin-lenses small,
+:root[data-theme='light'] .fin-readout small,
+:root[data-theme='light'] .fin-readout span {
+  color: #5b6472;
+}
+
+:root[data-theme='light'] .twin-lenses b,
+:root[data-theme='light'] .fin-outcome > small {
+  color: #374151;
+}
+
+:root[data-theme='light'] .fin-outcome {
+  background: rgba(22, 139, 99, 0.06);
+  border-color: rgba(22, 139, 99, 0.35);
+}
+
+:root[data-theme='light'] .fin-outcome > b.is-review {
+  color: #4778d0;
+}
+
+@media (min-width: 901px) {
+  .lab-grid > .lab-demo:nth-child(n + 5) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .twin-controls {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .twin-lenses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .twin-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .twin-node > i {
+    display: none;
+  }
+
+  .twin-readouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fin-flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .fin-flow li {
+    display: block;
+  }
+
+  .fin-flow li > i {
+    display: none;
+  }
+
+  .fin-flow .lab-flow-step {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .twin-lenses {
+    grid-template-columns: 1fr;
+  }
+}

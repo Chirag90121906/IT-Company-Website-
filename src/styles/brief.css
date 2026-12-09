@@ -1,0 +1,271 @@
+/* Project brief builder — lives on /studio, feeds /contact. */
+
+.brief-builder {
+  padding-top: 10px;
+  padding-bottom: 118px;
+}
+
+.brief-head {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 8%;
+  align-items: end;
+  padding: 56px 0 44px;
+}
+
+.brief-head h2 {
+  font-size: clamp(42px, 5.4vw, 72px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+  margin: 0;
+}
+
+.brief-head h2 em {
+  font-style: italic;
+  color: var(--mint);
+}
+
+:root[data-theme='light'] .brief-head h2 em {
+  color: #147a58;
+}
+
+.brief-head > p {
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.8;
+  margin: 0 0 4px;
+  max-width: 430px;
+}
+
+.brief-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 6%;
+  align-items: start;
+}
+
+.brief-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 19px;
+}
+
+.brief-control label,
+.brief-fieldset legend {
+  font: 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.brief-control select {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 10px 0 12px;
+  font-size: 15px;
+  outline: none;
+  cursor: pointer;
+}
+
+.brief-control select:focus {
+  border-color: var(--mint);
+}
+
+.brief-control select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.brief-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 27px 0 0;
+}
+
+.brief-fieldset legend {
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.brief-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.brief-options label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+
+.brief-options label:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.brief-options label:focus-within {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.brief-options label.is-selected {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--mint) 55%, var(--line));
+  background: color-mix(in srgb, var(--mint) 7%, transparent);
+}
+
+.brief-options input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brief-options label > span {
+  flex: 1;
+}
+
+.brief-options label > svg {
+  color: var(--mint);
+  flex: none;
+}
+
+.brief-summary {
+  position: sticky;
+  top: 108px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 20px;
+}
+
+.brief-summary-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  font: 10px var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.brief-summary pre {
+  margin: 0;
+  padding: 19px 0 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.85 var(--mono);
+  color: var(--text-2);
+}
+
+.brief-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+
+.brief-summary-actions .button {
+  flex: 1;
+}
+
+.brief-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 11px var(--mono);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.brief-reset:hover {
+  color: var(--text);
+}
+
+.brief-prepared {
+  margin: 12px 0 0;
+  color: var(--mint);
+  font-size: 12.5px;
+}
+
+:root[data-theme='light'] .brief-prepared {
+  color: #147a58;
+}
+
+.brief-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .brief-head,
+  .brief-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .brief-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .brief-builder {
+    padding-top: 0;
+    padding-bottom: 78px;
+  }
+
+  .brief-head {
+    padding-top: 38px;
+    padding-bottom: 32px;
+  }
+
+  .brief-head h2 {
+    font-size: clamp(40px, 10.5vw, 54px);
+  }
+
+  .brief-options {
+    grid-template-columns: 1fr;
+  }
+
+  .brief-summary {
+    padding: 16px;
+  }
+
+  .brief-summary-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+  }
+
+  .brief-reset {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brief-options label {
+    transition: none;
+  }
+}

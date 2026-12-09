@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "name": "Aetheron digital demonstration website",
+  "stack": "React 18, TypeScript, Vite, React Router, Zod, React Hook Form, GSAP, Motion, Lucide React; Vercel Node serverless functions under api/.",
+  "commands": [
+    "npm run dev",
+    "npm run build",
+    "npm run preview"
+  ],
+  "protectedBoundaries": [
+    "Fictional demonstration labels must remain on sample content, projects, metrics, testimonials and locations.",
+    "No API keys, secrets or private configuration may be exposed in frontend code.",
+    "Backend features must report not_configured honestly when environment variables are absent.",
+    "Do not create fake successful form, booking, portal or admin submissions."
+  ],
+  "architectureDocuments": [],
+  "designDocuments": [],
+  "externalReferences": [
+    "Existing Vercel project: project1",
+    "Production URL: https://project1-gamma-topaz.vercel.app/"
+  ],
+  "deferrals": [
+    "No local Git repository or remote is available; commit and push are not possible from this workspace.",
+    "Backend environment variables are absent, so email, Supabase, OpenAI, admin, booking and portal integrations remain unconfigured."
+  ],
+  "notes": "Plain CSS design system. Existing Vercel project is deployed with the Vercel CLI. The current task scope is the advanced website transformation and production deployment."
+}

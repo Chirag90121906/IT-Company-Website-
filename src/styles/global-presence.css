@@ -1,0 +1,796 @@
+/* Interactive global presence: charcoal stage, projected world map, markers. */
+
+.gpresence {
+  background:
+    radial-gradient(120% 90% at 70% 0%, rgba(163, 255, 203, 0.05), transparent 60%),
+    #0a0e15;
+  max-width: none;
+  border-top: 1px solid rgba(221, 232, 255, 0.08);
+  border-bottom: 1px solid rgba(221, 232, 255, 0.08);
+}
+
+.gpresence-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 42px;
+  padding: 46px 0 38px;
+}
+
+.gpresence-head h2 {
+  margin: 0;
+  font-size: clamp(44px, 5vw, 70px);
+  line-height: 0.96;
+  letter-spacing: -0.07em;
+  font-weight: 500;
+}
+
+.gpresence-head h2 em {
+  font-style: normal;
+  color: var(--mint);
+}
+
+.gpresence-head p {
+  max-width: 372px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #96a1ae;
+}
+
+.gpresence-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding: 26px 0 8px;
+}
+
+.gpresence-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gpresence-stats strong {
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.gpresence-stats span {
+  font: 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cfd7e0;
+}
+
+.gpresence-stats small {
+  font: 10px var(--mono);
+  letter-spacing: 0.04em;
+  color: #6f7b89;
+}
+
+.gpresence-figures {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 4px 0 34px;
+  font: 10px var(--mono);
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  color: #7c8795;
+}
+
+.gpresence-figures svg {
+  flex: none;
+  color: var(--mint);
+}
+
+/* Region tabs */
+
+.gpresence-tabs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 0 16px;
+}
+
+.gpresence-tabs-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.gpresence-tabs-track button {
+  padding: 9px 13px;
+  border: 1px solid rgba(221, 232, 255, 0.14);
+  background: rgba(255, 255, 255, 0.015);
+  color: #b9c3ce;
+  font: 11px var(--mono);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.gpresence-tabs-track button:hover {
+  color: #f2f6f9;
+  border-color: rgba(221, 232, 255, 0.32);
+}
+
+.gpresence-tabs-track button.is-active {
+  color: #07120d;
+  background: var(--mint);
+  border-color: var(--mint);
+}
+
+.gpresence-tabs-track button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.gpresence-tabs-hint {
+  display: none;
+  margin-left: auto;
+  font: 10px var(--mono);
+  letter-spacing: 0.1em;
+  color: #6f7b89;
+}
+
+/* Layout */
+
+.gpresence-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+  gap: 22px;
+  align-items: start;
+}
+
+.gpresence-map {
+  min-width: 0;
+}
+
+/* Map */
+
+.wmap-stage {
+  position: relative;
+  border: 1px solid rgba(163, 255, 203, 0.16);
+  background: #060a11;
+  padding: 8px;
+  --wmarker-scale: 1.25;
+}
+
+.wmap {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.wmap-camera {
+  transition: transform 0.9s cubic-bezier(0.22, 0.75, 0.25, 1);
+}
+
+.wmap-grid line {
+  stroke: rgba(221, 232, 255, 0.045);
+  stroke-width: 0.6;
+}
+
+.wmap-country {
+  fill: #182231;
+  stroke: rgba(6, 10, 17, 0.9);
+  stroke-width: 0.7;
+  transition: fill 0.5s ease, stroke 0.5s ease;
+}
+
+.wmap-country.is-elsewhere {
+  fill: #131b26;
+}
+
+.wmap-country.is-region {
+  fill: #2a655a;
+  stroke: rgba(163, 255, 203, 0.45);
+}
+
+.wmap-labels text {
+  font: 8px var(--mono);
+  letter-spacing: 0.3em;
+  fill: rgba(221, 232, 255, 0.16);
+}
+
+.wmap-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 9px 2px 0;
+}
+
+.wmap-controls button {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 8px;
+  border: 1px solid rgba(221, 232, 255, 0.16);
+  background: rgba(6, 10, 17, 0.86);
+  color: #d7dee7;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.wmap-controls button:hover:not(:disabled) {
+  color: var(--mint);
+  border-color: rgba(163, 255, 203, 0.5);
+}
+
+.wmap-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wmap-controls .wmap-world {
+  font: 10px var(--mono);
+  letter-spacing: 0.08em;
+  padding: 0 10px;
+}
+
+.wmap-controls button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.wmap-hint {
+  margin: 8px 0 0;
+  font: 10px var(--mono);
+  letter-spacing: 0.04em;
+  color: #77838f;
+}
+
+/* Location markers */
+
+.wmarker {
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.9s cubic-bezier(0.22, 0.75, 0.25, 1);
+}
+
+.wmarker-hit {
+  fill: rgba(0, 0, 0, 0);
+}
+
+.wmarker-halo {
+  fill: rgba(163, 255, 203, 0.1);
+  stroke: rgba(163, 255, 203, 0.5);
+  stroke-width: 0.9;
+  transition: fill 0.22s ease, stroke 0.22s ease;
+}
+
+.wmarker-dot {
+  fill: #ffffff;
+  transition: fill 0.22s ease;
+}
+
+.wmarker-number {
+  font: 8.5px var(--mono);
+  letter-spacing: 0.04em;
+  fill: var(--mint);
+  transition: fill 0.22s ease;
+}
+
+.wmarker-focus {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1;
+  transition: stroke 0.2s ease;
+}
+
+.wmarker:hover .wmarker-halo,
+.wmarker:focus-visible .wmarker-halo,
+.wmarker.is-open .wmarker-halo {
+  fill: rgba(163, 255, 203, 0.24);
+  stroke: var(--mint);
+}
+
+.wmarker:hover .wmarker-dot,
+.wmarker:focus-visible .wmarker-dot {
+  fill: var(--mint);
+}
+
+.wmarker:focus-visible .wmarker-focus {
+  stroke: var(--mint);
+}
+
+.wmarker.is-selected .wmarker-halo {
+  fill: rgba(163, 255, 203, 0.28);
+  stroke: var(--mint);
+  stroke-width: 1.2;
+}
+
+.wmarker.is-dim {
+  opacity: 0.34;
+}
+
+.wmarker.is-dim .wmarker-number {
+  fill: #93a2b3;
+}
+
+.wmarker.is-dim:hover,
+.wmarker.is-dim:focus-visible {
+  opacity: 0.85;
+}
+
+.wmarker-pulse {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wmarkerPulse 3s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wmarkerPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+/* SVG tooltip */
+
+.wtooltip {
+  pointer-events: none;
+}
+
+.wtooltip-card {
+  fill: #0b1119;
+  stroke: rgba(163, 255, 203, 0.34);
+  stroke-width: 0.7;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+.wtooltip-bar {
+  fill: var(--mint);
+}
+
+.wtooltip-name {
+  font: 600 9.5px 'Manrope', sans-serif;
+  fill: #f2f6fa;
+}
+
+.wtooltip-type {
+  font: 7.5px var(--mono);
+  letter-spacing: 0.09em;
+  fill: var(--mint);
+}
+
+.wtooltip-city {
+  font: 9px 'Manrope', sans-serif;
+  fill: #c7d1dc;
+}
+
+.wtooltip-region {
+  font: 7.5px var(--mono);
+  letter-spacing: 0.12em;
+  fill: #8b98a6;
+}
+
+.wtooltip-note {
+  font: 7px var(--mono);
+  letter-spacing: 0.1em;
+  fill: #6b7886;
+}
+
+/* Legend */
+
+.gpresence-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 2px 2px;
+  font: 10px var(--mono);
+  letter-spacing: 0.05em;
+  color: #8b96a3;
+}
+
+.gpresence-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gpresence-legend i {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+}
+
+.legend-region {
+  background: #2a655a;
+  border: 1px solid rgba(163, 255, 203, 0.45);
+}
+
+.legend-marker {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(163, 255, 203, 0.45);
+}
+
+.legend-other {
+  background: #182231;
+  border: 1px solid rgba(221, 232, 255, 0.16);
+}
+
+/* Region panel */
+
+.gpresence-panel {
+  border: 1px solid rgba(221, 232, 255, 0.12);
+  background: #0d121b;
+  padding: 20px;
+}
+
+.gpresence-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gpresence-panel-index {
+  font: 9px var(--mono);
+  letter-spacing: 0.1em;
+  color: #7b8794;
+}
+
+.gpresence-panel h3 {
+  margin: 18px 0 10px;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.gpresence-panel > p {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #96a1ae;
+}
+
+.gpresence-facts {
+  margin: 0 0 20px;
+  padding: 0;
+  border-top: 1px solid rgba(221, 232, 255, 0.1);
+}
+
+.gpresence-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(221, 232, 255, 0.08);
+}
+
+.gpresence-facts dt {
+  font: 9.5px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7e8a98;
+}
+
+.gpresence-facts dd {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: right;
+  color: #d3dae2;
+}
+
+.gpresence-panel-label {
+  display: block;
+  font: 9.5px var(--mono);
+  letter-spacing: 0.12em;
+  color: #7e8a98;
+  padding-bottom: 8px;
+}
+
+.gpresence-offices {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.gpresence-offices button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid rgba(221, 232, 255, 0.1);
+  background: rgba(255, 255, 255, 0.015);
+  color: #dde4ec;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.gpresence-offices button:hover,
+.gpresence-offices button.is-selected {
+  border-color: rgba(163, 255, 203, 0.45);
+  background: rgba(163, 255, 203, 0.06);
+}
+
+.gpresence-offices button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 1px;
+}
+
+.gpresence-office-number {
+  font: 9px var(--mono);
+  color: var(--mint);
+  letter-spacing: 0.06em;
+}
+
+.gpresence-office-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+}
+
+.gpresence-office-name small {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #8a96a4;
+}
+
+.gpresence-offices svg {
+  flex: none;
+  color: #748292;
+}
+
+.gpresence-region-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  border-top: 1px solid rgba(221, 232, 255, 0.1);
+  padding-top: 14px;
+  margin-bottom: 18px;
+}
+
+.gpresence-region-stats strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.gpresence-region-stats small {
+  display: block;
+  margin-top: 4px;
+  font: 8.5px var(--mono);
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  color: #7b8795;
+}
+
+.gpresence-office-card {
+  border: 1px solid rgba(163, 255, 203, 0.3);
+  background: rgba(163, 255, 203, 0.04);
+  padding: 14px;
+  margin-bottom: 18px;
+}
+
+.gpresence-office-card h4 {
+  margin: 10px 0 4px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.gpresence-office-card > p {
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  color: #aeb8c4;
+}
+
+.gpresence-office-card dl {
+  margin: 0 0 10px;
+  padding: 0;
+  border-top: 1px solid rgba(163, 255, 203, 0.16);
+}
+
+.gpresence-office-card dl > div {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(163, 255, 203, 0.12);
+}
+
+.gpresence-office-card dt {
+  font: 8.5px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7f938c;
+}
+
+.gpresence-office-card dd {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #d6ece3;
+}
+
+.gpresence-office-card small {
+  display: block;
+  font: 9px var(--mono);
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: #7d8b93;
+}
+
+.gpresence-link {
+  margin-top: 4px;
+}
+
+.gpresence-disclaimer {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(221, 232, 255, 0.08);
+  font: 10px var(--mono);
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  color: #717d8b;
+}
+
+@media (max-width: 1080px) {
+  .gpresence-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gpresence-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 26px;
+    align-items: start;
+  }
+
+  .gpresence-panel-head,
+  .gpresence-panel h3,
+  .gpresence-panel > p:not(.gpresence-panel-label) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 980px) {
+  .gpresence-head {
+    display: block;
+    padding: 38px 0 30px;
+  }
+
+  .gpresence-head p {
+    margin-top: 18px;
+    max-width: 460px;
+  }
+
+  .gpresence-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 18px;
+  }
+
+  .gpresence-tabs {
+    display: block;
+    gap: 8px;
+    padding-bottom: 14px;
+  }
+
+  .gpresence-tabs-track {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .gpresence-tabs-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gpresence-tabs-track button {
+    flex: none;
+  }
+
+  .gpresence-tabs-hint {
+    display: block;
+    margin: 4px 0 0;
+    text-align: right;
+  }
+}
+
+@media (max-width: 980px) {
+  .wmap-stage {
+    --wmarker-scale: 1.9;
+  }
+}
+
+@media (max-width: 700px) {
+  .wmap-stage {
+    --wmarker-scale: 3.2;
+  }
+
+  .wtooltip {
+    display: none;
+  }
+
+  .gpresence-stats strong {
+    font-size: 32px;
+  }
+
+  .gpresence-panel {
+    display: block;
+  }
+
+  .wmap-stage {
+    padding: 6px;
+  }
+
+
+  .wmap-labels text {
+    letter-spacing: 0.2em;
+  }
+}
+
+@media (max-width: 480px) {
+  .gpresence-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gpresence-legend {
+    gap: 6px 14px;
+    font-size: 9px;
+  }
+
+  .wmap-controls button {
+    height: 26px;
+    min-width: 26px;
+  }
+
+  .gpresence-region-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wmap-camera,
+  .wmap-country,
+  .wmarker-halo,
+  .wmarker-dot,
+  .wmarker-pulse {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .wmarker-pulse {
+    opacity: 0;
+  }
+
+  .wmarker {
+    transition: none !important;
+  }
+}

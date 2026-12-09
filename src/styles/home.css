@@ -1,0 +1,1031 @@
+/* Homepage editorial sections — intentionally distinct from the internal pages. */
+
+.home-page {
+  --home-accent: var(--mint);
+  overflow: clip;
+}
+
+:root[data-theme='light'] .home-page {
+  --home-accent: #147a58;
+}
+
+.home-philosophy {
+  padding-top: 138px;
+  padding-bottom: 28px;
+}
+
+.home-philosophy-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 8%;
+  align-items: start;
+  padding: 68px 0 60px;
+}
+
+.home-philosophy h2 {
+  font-size: clamp(48px, 6.3vw, 88px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.075em;
+  margin: 0;
+  max-width: 780px;
+}
+
+.home-philosophy h2 em {
+  font-style: italic;
+  color: var(--home-accent);
+}
+
+.home-philosophy-copy {
+  max-width: 470px;
+  padding-top: 12px;
+}
+
+.home-philosophy-copy p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.home-philosophy-copy .home-philosophy-lede {
+  font-size: 21px;
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 22px;
+}
+
+.home-philosophy-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0 32px;
+  margin-top: 8px;
+}
+
+.home-frame-label {
+  grid-column: 1 / -1;
+  font: 12px var(--mono);
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.home-frame-item {
+  padding: 0 34px 0 22px;
+  border-left: 1px solid var(--line);
+}
+
+.home-frame-item:first-of-type {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.home-frame-item > span {
+  display: block;
+  font: 11.5px var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--home-accent);
+  margin-bottom: 12px;
+}
+
+.home-frame-item p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+  max-width: 300px;
+}
+
+.home-thinking {
+  background: var(--surface);
+  max-width: none;
+  padding-left: max(9%, calc((100% - 1320px) / 2));
+  padding-right: max(9%, calc((100% - 1320px) / 2));
+  padding-top: 118px;
+  padding-bottom: 118px;
+}
+
+.home-thinking-head {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 8%;
+  align-items: end;
+  padding: 58px 0 50px;
+}
+
+.home-thinking-head h2,
+.home-section-head h2,
+.home-lab-copy h2,
+.home-why-head h2 {
+  font-size: clamp(44px, 5.6vw, 76px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+  margin: 0;
+}
+
+.home-thinking-head h2 em,
+.home-section-head h2 em,
+.home-lab-copy h2 em,
+.home-why-head h2 em {
+  font-style: italic;
+  color: var(--home-accent);
+}
+
+.home-thinking-head > p,
+.home-section-head > p,
+.home-why-head > p {
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.8;
+  margin: 0 0 4px;
+  max-width: 430px;
+}
+
+.home-thinking-body {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.78fr) 1.22fr;
+  border-top: 1px solid var(--line);
+}
+
+.home-thinking-tabs {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  padding: 8px 26px 8px 0;
+}
+
+.home-thinking-tabs button {
+  display: grid;
+  grid-template-columns: 34px 1fr 18px;
+  align-items: center;
+  gap: 4px;
+  min-height: 66px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s, padding-left 0.25s;
+}
+
+.home-thinking-tabs button:last-child {
+  border-bottom: 0;
+}
+
+.home-thinking-tabs button span {
+  font: 11.5px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.home-thinking-tabs button svg {
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.home-thinking-tabs button:hover,
+.home-thinking-tabs button.is-active {
+  color: var(--text);
+  padding-left: 8px;
+}
+
+.home-thinking-tabs button.is-active span {
+  color: var(--home-accent);
+}
+
+.home-thinking-tabs button.is-active svg {
+  opacity: 1;
+  transform: none;
+  color: var(--home-accent);
+}
+
+.home-thinking-panel {
+  position: relative;
+  min-height: 342px;
+  padding: 40px 0 34px 52px;
+  animation: home-panel-in 0.38s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.home-thinking-index {
+  position: absolute;
+  right: 2%;
+  top: 2px;
+  font-size: clamp(108px, 13vw, 178px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.09em;
+  color: var(--text);
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+.home-thinking-panel .eyebrow {
+  color: var(--home-accent);
+  display: block;
+  margin-bottom: 24px;
+}
+
+.home-thinking-panel h3 {
+  position: relative;
+  font-size: clamp(29px, 3.2vw, 42px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 0 0 18px;
+  max-width: 500px;
+}
+
+.home-thinking-panel > p:not(.eyebrow) {
+  position: relative;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 470px;
+  margin: 0 0 28px;
+}
+
+@keyframes home-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.home-capabilities {
+  padding-top: 118px;
+  padding-bottom: 118px;
+}
+
+.home-section-head,
+.home-why-head {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 8%;
+  align-items: end;
+  padding: 58px 0 46px;
+}
+
+.home-capability-list {
+  border-top: 1px solid var(--line);
+}
+
+.home-capability-row {
+  display: grid;
+  grid-template-columns: 58px minmax(175px, 0.62fr) 1fr 24px;
+  gap: 20px;
+  align-items: center;
+  min-height: 104px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.25s, background 0.25s;
+}
+
+.home-capability-row:hover {
+  padding-left: 16px;
+  padding-right: 8px;
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+}
+
+.home-capability-n {
+  font: 12px var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.home-capability-row h3 {
+  font-size: clamp(20px, 2.1vw, 25px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.home-capability-row p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 520px;
+}
+
+.home-capability-row > svg {
+  color: var(--muted);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.home-capability-row:hover > svg {
+  color: var(--home-accent);
+  transform: translate(3px, -3px);
+}
+
+.home-section-more {
+  display: inline-flex;
+  margin-top: 28px;
+}
+
+.home-work {
+  padding-top: 0;
+  padding-bottom: 122px;
+}
+
+.home-work .section-kicker {
+  margin-top: 0;
+}
+
+.home-work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.home-work-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  min-width: 0;
+  transition: border-color 0.25s, transform 0.3s;
+}
+
+.home-work-card:hover {
+  border-color: color-mix(in srgb, var(--home-accent) 50%, var(--line));
+  transform: translateY(-4px);
+}
+
+.home-work-art {
+  position: relative;
+  height: 258px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.home-work-art.peach {
+  background: linear-gradient(145deg, #d9b7a3, #a56f5c 58%, #2a201d);
+}
+
+.home-work-art.blue {
+  background: linear-gradient(145deg, #8498b9, #3d536e 56%, #111c2b);
+}
+
+.home-work-art.green {
+  background: linear-gradient(145deg, #a8bca4, #54746c 56%, #152827);
+}
+
+.home-work-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0.35;
+  mask-image: radial-gradient(ellipse, black, transparent 76%);
+}
+
+.home-work-ring {
+  position: absolute;
+  width: 64%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 50%;
+  transform: rotate(-28deg) scaleY(0.48);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.home-work-ring::after {
+  content: '';
+  position: absolute;
+  inset: -22% 14%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: rotate(62deg) scaleY(0.55);
+}
+
+.home-work-card:hover .home-work-ring {
+  transform: rotate(-6deg) scaleY(0.48) scale(1.06);
+}
+
+.home-work-symbol {
+  position: relative;
+  z-index: 1;
+  font-size: 94px;
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 12px 45px rgba(0, 0, 0, 0.18);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.home-work-card:hover .home-work-symbol {
+  transform: scale(1.08) rotate(7deg);
+}
+
+.home-work-industry {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  z-index: 1;
+  font: 10.5px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.home-work-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 20px 19px;
+}
+
+.home-work-meta > span:first-child {
+  font: 10.5px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-work-meta h3 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+  margin: 10px 0 9px;
+}
+
+.home-work-meta p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0 0 22px;
+}
+
+.home-work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font: 11px var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--home-accent);
+}
+
+.home-work-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 17px;
+}
+
+.home-work-foot > span {
+  font: 11px var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.home-lab {
+  background: var(--surface-2);
+  max-width: none;
+  padding-left: max(9%, calc((100% - 1320px) / 2));
+  padding-right: max(9%, calc((100% - 1320px) / 2));
+  padding-top: 118px;
+  padding-bottom: 118px;
+}
+
+.home-lab-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 7%;
+  align-items: center;
+}
+
+.home-lab > .section-kicker {
+  margin-bottom: 52px;
+}
+
+.home-lab-copy h2 {
+  margin-bottom: 24px;
+}
+
+.home-lab-copy > p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 420px;
+  margin: 0 0 30px;
+}
+
+.home-lab-copy .button {
+  color: var(--home-accent);
+  border-color: color-mix(in srgb, var(--home-accent) 55%, transparent);
+}
+
+.home-lab-note {
+  display: block;
+  margin-top: 17px;
+  font: 10.5px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.home-lab-visual {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 18px 20px 16px;
+  min-width: 0;
+}
+
+.home-lab-head {
+  display: flex;
+  justify-content: space-between;
+  font: 10.5px var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.home-lab-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 12px 0 2px;
+}
+
+.home-lab-links line {
+  stroke: color-mix(in srgb, var(--blue) 42%, transparent);
+  stroke-width: 0.8;
+  stroke-dasharray: 4 7;
+  animation: home-signal 7s linear infinite;
+}
+
+.home-lab-node {
+  fill: var(--home-accent);
+  opacity: 0.72;
+}
+
+.home-lab-node.is-hidden-layer {
+  fill: var(--blue);
+  opacity: 0.9;
+}
+
+.home-lab-node.is-output {
+  fill: transparent;
+  stroke: var(--home-accent);
+  stroke-width: 1.1;
+  opacity: 0.6;
+}
+
+@keyframes home-signal {
+  to {
+    stroke-dashoffset: -110;
+  }
+}
+
+.home-lab-axis {
+  display: flex;
+  justify-content: space-between;
+  font: 9.5px var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  padding: 0 8px;
+}
+
+.home-lab-visual > p {
+  text-align: center;
+  font: 11px var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 19px 0 0;
+}
+
+.home-why {
+  padding-top: 118px;
+  padding-bottom: 120px;
+}
+
+.home-why-head {
+  padding-bottom: 54px;
+}
+
+.home-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+
+.home-why-item {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+.home-why-item:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.home-why-item > span {
+  font: 11px var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--home-accent);
+}
+
+.home-why-item h3 {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  margin: 26px 0 10px;
+}
+
+.home-why-item p {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.75;
+  margin: 0;
+  max-width: 310px;
+}
+
+.home-closing {
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--home-accent) 9%, transparent), transparent 62%),
+    var(--surface);
+  max-width: none;
+  padding-top: 126px;
+  padding-bottom: 34px;
+}
+
+.home-closing .eyebrow {
+  color: var(--home-accent);
+}
+
+.home-closing h2 {
+  font-size: clamp(46px, 7vw, 92px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+  margin: 28px auto 26px;
+  max-width: 980px;
+}
+
+.home-closing h2 em {
+  font-style: italic;
+  color: var(--home-accent);
+}
+
+.home-closing > p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 610px;
+  margin: 0 auto 34px;
+}
+
+.home-closing-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.home-closing-meta {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: 92px;
+  padding-top: 17px;
+  font: 10.5px var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-align: left;
+}
+
+@media (max-width: 1080px) {
+  .home-philosophy-grid,
+  .home-thinking-head,
+  .home-section-head,
+  .home-why-head,
+  .home-lab-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .home-philosophy-copy,
+  .home-thinking-head > p,
+  .home-section-head > p,
+  .home-why-head > p {
+    max-width: 620px;
+  }
+
+  .home-philosophy-frame {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 12px;
+  }
+
+  .home-frame-item,
+  .home-frame-item:first-of-type {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 18px 0;
+  }
+
+  .home-frame-item:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .home-frame-item p {
+    max-width: 560px;
+  }
+
+  .home-thinking-body {
+    grid-template-columns: 1fr;
+  }
+
+  .home-thinking-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0;
+  }
+
+  .home-thinking-tabs button:nth-last-child(2) {
+    border-bottom: 0;
+  }
+
+  .home-thinking-tabs button:nth-child(odd) {
+    padding-right: 18px;
+  }
+
+  .home-thinking-tabs button:nth-child(even) {
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+  }
+
+  .home-thinking-tabs button.is-active {
+    padding-left: 8px;
+  }
+
+  .home-thinking-tabs button:nth-child(even).is-active {
+    padding-left: 26px;
+  }
+
+  .home-thinking-panel {
+    padding: 34px 0 10px;
+    min-height: 0;
+  }
+
+  .home-thinking-index {
+    top: -8px;
+  }
+
+  .home-work-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-work-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .home-work-card:last-child .home-work-art {
+    height: 210px;
+  }
+
+  .home-lab-visual {
+    max-width: 620px;
+  }
+
+  .home-why-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .home-why-item,
+  .home-why-item:first-child {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 22px 0;
+  }
+
+  .home-why-item:first-child {
+    border-top: 0;
+  }
+
+  .home-why-item h3 {
+    margin-top: 12px;
+  }
+
+  .home-why-item p {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-philosophy,
+  .home-thinking,
+  .home-capabilities,
+  .home-lab,
+  .home-why {
+    padding-top: 78px;
+    padding-bottom: 78px;
+  }
+
+  .home-philosophy-grid,
+  .home-thinking-head,
+  .home-section-head,
+  .home-why-head {
+    padding-top: 40px;
+    padding-bottom: 36px;
+  }
+
+  .home-philosophy h2,
+  .home-thinking-head h2,
+  .home-section-head h2,
+  .home-lab-copy h2,
+  .home-why-head h2 {
+    font-size: clamp(40px, 10.5vw, 57px);
+  }
+
+  .home-philosophy-copy .home-philosophy-lede {
+    font-size: 19px;
+  }
+
+  .home-capability-row {
+    grid-template-columns: 36px 1fr 20px;
+    gap: 10px 14px;
+    min-height: 0;
+    padding: 21px 0;
+  }
+
+  .home-capability-row h3 {
+    font-size: 20px;
+  }
+
+  .home-capability-row p {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .home-capability-row > svg {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .home-capability-row:hover {
+    padding-left: 8px;
+    padding-right: 4px;
+  }
+
+  .home-work {
+    padding-top: 0;
+    padding-bottom: 82px;
+  }
+
+  .home-work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-work-card:last-child {
+    grid-column: auto;
+  }
+
+  .home-work-art,
+  .home-work-card:last-child .home-work-art {
+    height: 220px;
+  }
+
+  .home-work-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .home-lab-layout {
+    gap: 40px;
+  }
+
+  .home-lab > .section-kicker {
+    margin-bottom: 34px;
+  }
+
+  .home-lab-visual {
+    padding: 14px 14px 12px;
+  }
+
+  .home-closing {
+    padding-top: 88px;
+    padding-bottom: 26px;
+  }
+
+  .home-closing h2 {
+    font-size: clamp(42px, 11vw, 58px);
+  }
+
+  .home-closing-actions {
+    flex-direction: column;
+    gap: 19px;
+  }
+
+  .home-closing-actions .button {
+    width: 100%;
+  }
+
+  .home-closing-meta {
+    margin-top: 58px;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-thinking-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .home-thinking-tabs button:nth-child(odd),
+  .home-thinking-tabs button:nth-child(even),
+  .home-thinking-tabs button:nth-child(even).is-active {
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+  }
+
+  .home-thinking-tabs button.is-active {
+    padding-left: 8px;
+  }
+
+  .home-thinking-tabs button:nth-last-child(2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .home-thinking-tabs button:last-child {
+    border-bottom: 0;
+  }
+
+  .home-thinking-panel h3 {
+    font-size: 30px;
+  }
+
+  .home-work-art,
+  .home-work-card:last-child .home-work-art {
+    height: 205px;
+  }
+
+  .home-lab-axis {
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-thinking-panel {
+    animation: none;
+  }
+
+  .home-lab-links line {
+    animation: none;
+  }
+
+  .home-work-card,
+  .home-work-card:hover,
+  .home-work-ring,
+  .home-work-symbol,
+  .home-capability-row {
+    transition: none;
+    transform: none;
+  }
+}
+
+.home-page .hp-field,
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
