@@ -45,6 +45,7 @@
 - No horizontal overflow at 320, 390, 768, 1024 and 1440 px.
 - Desktop grid: three equal 4:3 cards per row. Laptop and tablet: two columns. Mobile: one column.
 - Local `/work` Lighthouse: Performance 91, Accessibility 100, Best Practices 96, SEO 92, LCP 3.3s, CLS 0.004, TBT 0ms. The local SEO score is reduced by the preview server serving the root canonical for every route.
+- Production `/work` Lighthouse: Performance 99, Accessibility 100, Best Practices 100, SEO 100, LCP 1.7s, CLS 0, TBT 0ms.
 - The preview browser pauses CSS animations, so the image reveal and hover transition smoothness were not observed; final layout, image fit and computed styles were checked.
 
 ## Motion checks

@@ -765,5 +765,9 @@ Verification:
 - Local `/work` Lighthouse: Performance 91, Accessibility 100, Best Practices 96,
   SEO 92, LCP 3.3s, CLS 0.004, TBT 0ms. The local SEO score is limited by the
   preview server canonical fallback.
+- Production `/work` Lighthouse: Performance 99, Accessibility 100, Best Practices
+  100, SEO 100, LCP 1.7s, CLS 0, TBT 0ms.
+- Production console: no errors on `/work`.
+- Production deployment: https://project1-gamma-topaz.vercel.app/work
 - The preview browser pauses CSS animations, so reveal and hover smoothness were
   not observed; final layout, image fit and computed styles were checked.
