@@ -74,7 +74,8 @@ export function ScrambleText({ text, className = '', duration = 850 }: ScrambleT
   }, [text, duration])
 
   return (
-    <span ref={nodeRef} className={`scramble-text ${className}`.trim()} aria-label={text}>
+    <span ref={nodeRef} className={`scramble-text ${className}`.trim()}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{display}</span>
     </span>
   )

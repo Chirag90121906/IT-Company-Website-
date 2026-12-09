@@ -744,3 +744,26 @@ Verification:
   Accessibility, Best Practices and SEO are 100 on both.
 - Production console: no errors on `/` or `/experiences`.
 - Production deployment: https://project1-gamma-topaz.vercel.app/
+
+## Portfolio image upgrade (2026-12-09)
+
+Implemented:
+- Replaced six project images with new 4:3 editorial photography for finance,
+  climate, logistics, education, wellness and healthcare.
+- Added local WebP files at 480, 800 and 1184 px, with `srcset`, `sizes`,
+  width/height attributes, lazy loading and per-image focal points.
+- Added `src/styles/portfolio.css` for 4:3 media, `object-fit: cover`, contained
+  hover zoom, consistent card spacing and responsive grid columns.
+- Updated `ProjectRail` and the case-study hero to use the same media.
+- Fixed Work page accessibility findings for the scramble label and project-card
+  accessible names.
+
+Verification:
+- `npm run build` passes; 58 routes prerendered.
+- All 18 new image files return HTTP 200.
+- No horizontal overflow at 320, 390, 768, 1024 and 1440 px.
+- Local `/work` Lighthouse: Performance 91, Accessibility 100, Best Practices 96,
+  SEO 92, LCP 3.3s, CLS 0.004, TBT 0ms. The local SEO score is limited by the
+  preview server canonical fallback.
+- The preview browser pauses CSS animations, so reveal and hover smoothness were
+  not observed; final layout, image fit and computed styles were checked.

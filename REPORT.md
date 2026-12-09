@@ -28,6 +28,25 @@
 - Cinematic section transitions: two restrained geometric dividers on the homepage draw in once when they enter the viewport.
 - Animated technology icons and progressive SVG line drawing are used in the new sections. No WebGL or new dependencies were added.
 
+## Portfolio image upgrade
+
+- Replaced all six project images with new editorial photography that matches each industry: premium finance, clean energy, logistics, education, wellness and healthcare.
+- Added local WebP files at 480, 800 and 1184 px. The 1184 px files are 39–136 KB; the full set is about 800 KB.
+- Added `srcset`, `sizes`, width and height attributes, lazy loading and per-image `object-position` values.
+- Changed project media to a consistent 4:3 ratio, with `object-fit: cover` and `overflow: hidden`.
+- Added a contained 1.04 hover zoom, a soft image overlay, a subtle border and consistent card spacing. The project rail and case-study hero use the same media.
+- The Work grid uses three columns above 1100 px, two columns from 651–1100 px and one column below 651 px.
+- Fixed the Work page accessibility findings for the scramble label and project-card accessible names.
+
+## Portfolio checks
+
+- `npm run build` passes, including the SSR build and 58 prerendered routes.
+- All 18 new image files return HTTP 200.
+- No horizontal overflow at 320, 390, 768, 1024 and 1440 px.
+- Desktop grid: three equal 4:3 cards per row. Laptop and tablet: two columns. Mobile: one column.
+- Local `/work` Lighthouse: Performance 91, Accessibility 100, Best Practices 96, SEO 92, LCP 3.3s, CLS 0.004, TBT 0ms. The local SEO score is reduced by the preview server serving the root canonical for every route.
+- The preview browser pauses CSS animations, so the image reveal and hover transition smoothness were not observed; final layout, image fit and computed styles were checked.
+
 ## Motion checks
 
 - `npm run build` passes, including the SSR build and 58 prerendered routes.

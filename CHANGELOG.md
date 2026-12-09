@@ -23,6 +23,9 @@
 - Added a premium motion system: a living digital core with circuit pulses, interactive orbit modules, a scroll-built blueprint, an exploded five-layer view, a digital evolution sequence, neural connection signals, light-tracking project and article cards, animated technology icons and geometric homepage section transitions.
 - Added the lazy `MotionShowcase` experience to `/experiences` and `SectionTransition` dividers to the homepage. No new dependencies were added.
 - Added offscreen pausing and reduced-motion fallbacks for the new motion, and kept all scroll effects on CSS transforms, opacity and clip paths.
+- Replaced the portfolio photography with six new 4:3 editorial images for finance, climate, logistics, education, wellness and healthcare. Added local WebP files at 480, 800 and 1184 px, responsive `srcset` values and per-image focal points.
+- Fixed portfolio image framing: `object-fit: cover`, 4:3 card media, consistent card heights, contained hover zoom and readable overlays. Updated the project rail and case-study hero to use the same media.
+- Fixed two accessibility findings on the Work page: the scramble label no longer uses `aria-label` on a plain span, and project-card accessible names now include the visible category and fictional-concept text.
 
 ## Earlier
 

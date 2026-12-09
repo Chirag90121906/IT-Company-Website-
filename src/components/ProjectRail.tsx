@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { industryImages, projects } from '../data/siteContent'
+import { projects } from '../data/siteContent'
+import { getProjectMedia } from '../data/projectMedia'
 import { ScrambleText } from './ScrambleText'
 
 /** Native horizontal portfolio rail with drag-free scrolling, buttons and progress. */
@@ -67,11 +68,21 @@ export function ProjectRail() {
       <div className="rail-viewport" ref={trackRef} tabIndex={0} aria-label="Horizontal portfolio showcase">
         <div className="rail-track">
           {projects.map((project, index) => {
-            const media = industryImages[index % industryImages.length]
+            const media = getProjectMedia(project.slug)
             return (
               <Link className="rail-card media-zoom" to={`/work/${project.slug}`} key={project.slug}>
                 <div className="rail-media">
-                  <img src={media.image} alt={media.alt} loading="lazy" decoding="async" />
+                  <img
+                    src={media.src}
+                    srcSet={media.srcSet}
+                    sizes="(max-width: 650px) 82vw, (max-width: 900px) 78vw, 38vw"
+                    width={media.width}
+                    height={media.height}
+                    alt={media.alt}
+                    style={{ objectPosition: media.position }}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="rail-index">{String(index + 1).padStart(2, '0')}</span>
                   <span className="rail-industry">{project.industry}</span>
                 </div>

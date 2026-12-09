@@ -41,7 +41,7 @@ export function CinematicMotion() {
         gsap.utils.toArray<HTMLElement>('[data-cine="clip"]').forEach(element => {
           gsap.fromTo(
             element,
-            { clipPath: 'inset(0 8% 0 8%)', scale: 1.04 },
+            { clipPath: 'inset(0 3% 0 3%)', scale: 1.04 },
             {
               clipPath: 'inset(0 0% 0 0)',
               scale: 1,
