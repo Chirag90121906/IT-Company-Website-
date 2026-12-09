@@ -803,5 +803,13 @@ Verification:
 - Local homepage Lighthouse: Performance 94–95, Accessibility 100, Best
   Practices 100, SEO 100, LCP 3.0–3.1s, CLS 0, TBT 0ms.
 - Production baseline homepage before this change: Performance 88, LCP 3.7s.
-- Production deployment and live verification are pending at the time of this
-  task update.
+- Production `/work` Lighthouse: Performance 99, Accessibility 100, Best
+  Practices 100, SEO 100, LCP 1.5s, CLS 0, TBT 0ms.
+- Production homepage Lighthouse: Performance 90, Accessibility 100, Best
+  Practices 100, SEO 100, LCP 3.5s, CLS 0, TBT 0ms.
+- Production all 58 routes: HTTP 200, rendered main content, no console errors
+  and no horizontal overflow.
+- Production `/book` timezone hydration mismatch fixed by starting at UTC and
+  applying the visitor timezone after mount.
+- Production deployment: https://project1-gamma-topaz.vercel.app/
+- No GitHub remote is configured, so the commits remain local.

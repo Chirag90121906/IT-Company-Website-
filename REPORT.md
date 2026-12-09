@@ -89,6 +89,8 @@
 - Global Presence: selecting Europe highlights three map arcs and updates the region panel.
 - Reduced motion: route animation is 0s, text is visible, and no page overflows.
 - Dark and light themes both render the navigation panel and map correctly.
+- Production `/book` no longer logs a hydration error: the timezone starts at UTC and moves to the visitor timezone after mount.
+- Production all 58 routes: HTTP 200, rendered main content, no console errors and no horizontal overflow.
 
 ## Lighthouse results
 
@@ -166,6 +168,28 @@ Local homepage after the advanced motion layer:
 - CLS: 0
 - TBT: 0ms
 
+Production `/work` after the advanced motion layer:
+
+- Performance: 99
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
+- LCP: 1.5s
+- CLS: 0
+- TBT: 0ms
+
+Production homepage after the advanced motion layer:
+
+- Performance: 90
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
+- LCP: 3.5s
+- CLS: 0
+- TBT: 0ms
+
+Production baseline before this change: homepage Performance 88, LCP 3.7s; `/work` Performance 99, LCP 1.7s.
+
 ## Interaction checks
 
 - Opportunity Mapper: context, challenge and outcome steps generate a report; the download control is present.
@@ -177,7 +201,7 @@ Local homepage after the advanced motion layer:
 
 ## Remaining issues
 
-- Production mobile LCP is 3.8s, above the 2.5s target. The main contributors are server response time and font/main-thread work during the hero render.
-- Production mobile Performance is 87, below the 95 target. Local Performance reached 95.
+- Production homepage LCP is 3.5s, above the 2.5s target. The main contributors are server response time and font/main-thread work during the hero render.
+- Production homepage Performance is 90, below the 95 target. Local Performance reached 95. Production `/work` reaches 99.
 - Backend environment variables are not configured, so enquiry, newsletter, booking, admin, portal, and AI features remain unconfigured or report `not_configured`.
 - No local Git remote is configured, so changes are committed locally only.

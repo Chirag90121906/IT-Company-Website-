@@ -29,6 +29,7 @@
 - Added an advanced interaction motion layer: staggered mega-menu items with a connected rail, one active navigation section, Mission Control signal travel and linked-domain highlights, blueprint assembly, Opportunity Mapper step and report reveals, Architecture Explorer trace spine, Automation Playground execution signals and failure path, Digital Twin comparison bars, progressive Lab charts, Work filter and rail motion, case-study reveal, Global Presence map arcs and footer data waves.
 - Added mouse drag and dot indicators to the portfolio rail, keyboard node connection and scrollable mobile canvas to the Automation Playground, and a local SVG favicon.
 - Kept all new motion on CSS transforms, opacity, clip paths and SVG, with reduced-motion fallbacks. No new runtime dependencies were added.
+- Fixed the `/book` timezone hydration mismatch by starting at UTC and applying the visitor timezone after mount.
 
 ## Earlier
 
