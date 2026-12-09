@@ -14,6 +14,7 @@
 - Deferred non-critical client enhancements to reduce initial main-thread work.
 - Switched prerendering to `renderToPipeableStream` so lazy route components are included in the static HTML.
 - Removed intro and theme hydration mismatches by applying stored preferences after mount.
+- Moved React 19 hoisted metadata into `<head>` so crawlers and Lighthouse see titles, descriptions, canonical URLs and social tags.
 
 ## Lighthouse homepage (mobile, simulated)
 

@@ -19,6 +19,7 @@
 - Fixed home-thinking contrast by moving the decorative index to a pseudo-element and removing opacity from the panel entrance animation.
 - Switched prerendering to `renderToPipeableStream` so lazy route components are included in the static HTML instead of rendering empty Suspense fallbacks.
 - Removed hydration mismatches from the intro and theme bootstrap by starting both from a server-safe state and applying the stored preference after mount.
+- Moved React 19 hoisted metadata from the root stream into `<head>` so titles, descriptions, canonical URLs and social tags are in the document head.
 
 ## Earlier
 
