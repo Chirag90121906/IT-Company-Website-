@@ -20,6 +20,9 @@
 - Switched prerendering to `renderToPipeableStream` so lazy route components are included in the static HTML instead of rendering empty Suspense fallbacks.
 - Removed hydration mismatches from the intro and theme bootstrap by starting both from a server-safe state and applying the stored preference after mount.
 - Moved React 19 hoisted metadata from the root stream into `<head>` so titles, descriptions, canonical URLs and social tags are in the document head.
+- Added a premium motion system: a living digital core with circuit pulses, interactive orbit modules, a scroll-built blueprint, an exploded five-layer view, a digital evolution sequence, neural connection signals, light-tracking project and article cards, animated technology icons and geometric homepage section transitions.
+- Added the lazy `MotionShowcase` experience to `/experiences` and `SectionTransition` dividers to the homepage. No new dependencies were added.
+- Added offscreen pausing and reduced-motion fallbacks for the new motion, and kept all scroll effects on CSS transforms, opacity and clip paths.
 
 ## Earlier
 

@@ -16,6 +16,27 @@
 - Removed intro and theme hydration mismatches by applying stored preferences after mount.
 - Moved React 19 hoisted metadata into `<head>` so crawlers and Lighthouse see titles, descriptions, canonical URLs and social tags.
 
+## Premium motion system
+
+- Living digital core: circuit paths, nodes and a halo around the existing hero core. The animation pauses when the hero leaves the viewport.
+- Intelligent orbit system: five interactive technology modules around the core, with hover, focus and click selection plus a live readout.
+- Blueprint to reality: a scroll-linked wireframe that resolves into a built system, with a progress meter and scan line.
+- Exploded view: five system layers separate and reassemble as the section scrolls.
+- Digital evolution: concept, blueprint, architecture, development and intelligence, with a scroll-linked progress line and active step.
+- Neural connection effect: active technology nodes pulse and their connecting lines carry a moving signal.
+- Light-tracking cards: project and article cards now share the existing pointer tilt and glare treatment used by service cards.
+- Cinematic section transitions: two restrained geometric dividers on the homepage draw in once when they enter the viewport.
+- Animated technology icons and progressive SVG line drawing are used in the new sections. No WebGL or new dependencies were added.
+
+## Motion checks
+
+- `npm run build` passes, including the SSR build and 58 prerendered routes.
+- `/experiences` at 390, 768 and 1440 px: no horizontal overflow. The blueprint, exploded and evolution sections render in one column below 980 px.
+- Homepage at 390 px: no horizontal overflow; the five orbit modules stay inside the viewport and the readout is hidden on small screens.
+- Orbit module click updates the active state and readout. Digital Universe node selection updates the panel and applies the moving-line signal.
+- Project card pointer movement writes `--glare-x` and `--glare-y` and applies the perspective tilt.
+- The preview browser pauses CSS animations, so motion smoothness was not observed; final states, transforms and computed styles were checked.
+
 ## Lighthouse results
 
 Local homepage, best of two runs:

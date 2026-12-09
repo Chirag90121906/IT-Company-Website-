@@ -717,3 +717,25 @@ Risks and handoff:
 - Backend environment variables remain absent; forms, portal, admin, booking and
   assistant endpoints still report `not_configured`.
 - No GitHub remote is configured; commit is local only and deployment is CLI-based.
+
+## Premium motion system (2026-12-09)
+
+Implemented:
+- Added `MotionShowcase` with three scroll-linked experiences on `/experiences`:
+  blueprint-to-reality, exploded five-layer view and digital evolution sequence.
+- Added a living digital core with circuit pulses and five interactive orbit modules
+  to the homepage hero. Hover, focus and click update the active module and readout.
+- Added neural connection signals to active technology nodes and lines.
+- Extended the existing pointer tilt and glare to project and article cards.
+- Added two geometric `SectionTransition` dividers between homepage sections.
+- Added animated technology icons, progressive SVG line drawing and reduced-motion
+  and offscreen-pause fallbacks. No new dependencies or WebGL were added.
+
+Verification:
+- `npm run build` passes; 58 routes prerendered.
+- `/experiences` has no horizontal overflow at 390, 768 and 1440 px.
+- Homepage has no horizontal overflow at 390 px; orbit modules stay inside the viewport.
+- Orbit click, Digital Universe node selection, neural line animation and project-card
+  glare/tilt were checked in the local preview.
+- The preview browser pauses CSS animations, so motion smoothness was not observed;
+  final states and computed styles were checked.

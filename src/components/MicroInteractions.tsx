@@ -39,7 +39,7 @@ export function MicroInteractions() {
     })
 
     // Service cards: subtle perspective tilt plus a moving light reflection.
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.bento-service, .home-work-card, .process-bento-card, .rail-card, .rec-card'))
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.bento-service, .home-work-card, .process-bento-card, .rail-card, .rec-card, .project-card, .article-card'))
     cards.forEach(card => {
       card.style.transformStyle = 'preserve-3d'
       const move = (event: PointerEvent) => {

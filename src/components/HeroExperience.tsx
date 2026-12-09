@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Atom } from 'lucide-react'
@@ -22,6 +22,14 @@ const particles: [number, number, number][] = [
 
 const signals = ['AI & ML', 'Cloud', 'Software', 'Data', 'FinTech']
 
+const orbitModules = [
+  { id: 'ai', label: 'AI', note: 'Applied models and decision support', ox: '50%', oy: '3%' },
+  { id: 'cloud', label: 'Cloud', note: 'Runtime, recovery and cost control', ox: '89%', oy: '28%' },
+  { id: 'data', label: 'Data', note: 'Contracts, lineage and reporting', ox: '78%', oy: '84%' },
+  { id: 'software', label: 'Software', note: 'Product engineering and delivery', ox: '22%', oy: '84%' },
+  { id: 'security', label: 'Security', note: 'Access, evidence and resilience', ox: '11%', oy: '28%' },
+] as const
+
 /**
  * The homepage hero. Keeps the original orbital illustration and word reveal,
  * then adds depth layers, a restrained pointer parallax and clear entry points.
@@ -30,6 +38,8 @@ const signals = ['AI & ML', 'Cloud', 'Software', 'Data', 'FinTech']
  */
 export function HeroExperience() {
   const heroRef = useRef<HTMLElement | null>(null)
+  const [activeModule, setActiveModule] = useState<(typeof orbitModules)[number]['id']>('ai')
+  const activeOrbit = orbitModules.find((module) => module.id === activeModule) ?? orbitModules[0]
 
   useEffect(() => {
     const node = heroRef.current
@@ -188,9 +198,46 @@ export function HeroExperience() {
         <span className="hero-shard shard-c" aria-hidden="true" />
 
         <span className="core-halo" aria-hidden="true" />
+
+        <svg className="core-circuit" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="84" />
+          <circle cx="200" cy="200" r="116" />
+          <path className="circuit-path" pathLength="100" d="M200 84 V 132 L 236 168 H 286" />
+          <path className="circuit-path is-alt" pathLength="100" d="M316 200 H 268 L 232 236 V 292" />
+          <path className="circuit-path" pathLength="100" d="M200 316 V 268 L 164 232 H 114" />
+          <path className="circuit-path is-alt" pathLength="100" d="M84 200 H 132 L 168 164 V 108" />
+          <circle className="circuit-node" cx="286" cy="168" r="2.4" />
+          <circle className="circuit-node is-alt" cx="232" cy="292" r="2.4" />
+          <circle className="circuit-node" cx="114" cy="232" r="2.4" />
+          <circle className="circuit-node is-alt" cx="168" cy="108" r="2.4" />
+        </svg>
+
         <div className="visual-core">
           <Atom size={61} strokeWidth={0.8} aria-hidden="true" />
           <span>IDEAS<br />IN ORBIT</span>
+        </div>
+
+        <div className="orbit-modules" aria-label="Technology modules">
+          {orbitModules.map((module) => (
+            <button
+              key={module.id}
+              type="button"
+              className={`orbit-module${activeModule === module.id ? ' is-active' : ''}`}
+              style={{ '--ox': module.ox, '--oy': module.oy } as CSSProperties}
+              aria-label={`${module.label}: ${module.note}`}
+              aria-pressed={activeModule === module.id}
+              onMouseEnter={() => setActiveModule(module.id)}
+              onFocus={() => setActiveModule(module.id)}
+              onClick={() => setActiveModule(module.id)}
+            >
+              {module.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="orbit-readout" aria-live="polite">
+          <b>{activeOrbit.label} / ACTIVE MODULE</b>
+          <small>{activeOrbit.note}</small>
         </div>
 
         <div className="visual-coordinate" aria-hidden="true">SYSTEM 01<br />IDEAS IN MOTION</div>
