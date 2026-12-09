@@ -12,6 +12,7 @@
 - AI Opportunity Mapper with a rule-based report, download and contact handoff.
 - Architecture Explorer with nine layers and a reset control.
 - Deferred non-critical client enhancements to reduce initial main-thread work.
+- Switched prerendering to `renderToPipeableStream` so lazy route components are included in the static HTML.
 
 ## Lighthouse homepage (mobile, simulated)
 

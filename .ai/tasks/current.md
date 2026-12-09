@@ -692,6 +692,8 @@ Implemented:
   `sharp` dependency for the OG image endpoint.
 - Fixed home-thinking contrast by moving the decorative index to a pseudo-element
   and removing opacity from the panel entrance animation.
+- Switched prerendering to `renderToPipeableStream` so lazy route components are
+  included in the static HTML instead of empty Suspense fallbacks.
 
 Verification:
 - `npm run build` passes; 58 routes prerendered.

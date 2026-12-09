@@ -19,7 +19,7 @@ function stripDefaultMetadata(html) {
 }
 
 for (const route of routes) {
-  const appHtml = render(route)
+  const appHtml = await render(route)
   const html = template.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
   const outDir = route === '/' ? dist : path.join(dist, route.replace(/^\//, ''))
   fs.mkdirSync(outDir, { recursive: true })

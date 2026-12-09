@@ -17,6 +17,7 @@
 - Deferred non-critical client enhancements to reduce initial main-thread work.
 - Fixed the duplicate `postbuild` script, removed unused `@vercel/og`, and added `sharp` as a direct dependency.
 - Fixed home-thinking contrast by moving the decorative index to a pseudo-element and removing opacity from the panel entrance animation.
+- Switched prerendering to `renderToPipeableStream` so lazy route components are included in the static HTML instead of rendering empty Suspense fallbacks.
 
 ## Earlier
 

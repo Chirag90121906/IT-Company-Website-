@@ -1,5 +1,6 @@
+import { Writable } from 'node:stream'
+import { renderToPipeableStream } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
-import { renderToString } from 'react-dom/server'
 import { services, projects, articles, roles } from './data/siteContent'
 import App from './App'
 import { ThemeProvider } from './theme'
@@ -42,12 +43,35 @@ export const routes = [
   ...roles.map((role) => `/careers/${role.slug}`),
 ]
 
+/**
+ * Wait for every lazy route component before returning HTML. `renderToString`
+ * renders Suspense fallbacks, which leaves client-only pages empty for crawlers.
+ */
 export function render(url: string) {
-  return renderToString(
-    <ThemeProvider>
-      <StaticRouter location={url}>
-        <App />
-      </StaticRouter>
-    </ThemeProvider>,
-  )
+  return new Promise<string>((resolve, reject) => {
+    let html = ''
+    const sink = new Writable({
+      write(chunk: Buffer, _encoding: BufferEncoding, callback: (error?: Error | null) => void) {
+        html += chunk.toString()
+        callback()
+      },
+    })
+
+    const { pipe } = renderToPipeableStream(
+      <ThemeProvider>
+        <StaticRouter location={url}>
+          <App />
+        </StaticRouter>
+      </ThemeProvider>,
+      {
+        onAllReady() {
+          pipe(sink)
+          sink.on('finish', () => resolve(html))
+        },
+        onError(error) {
+          reject(error)
+        },
+      },
+    )
+  })
 }
