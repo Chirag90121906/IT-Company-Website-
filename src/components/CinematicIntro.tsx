@@ -49,8 +49,8 @@ export function CinematicIntro() {
       setVisible(false)
     }
 
-    const leaveTimer = window.setTimeout(() => setLeaving(true), 320)
-    const doneTimer = window.setTimeout(finish, 520)
+    const leaveTimer = window.setTimeout(() => setLeaving(true), 120)
+    const doneTimer = window.setTimeout(finish, 220)
 
     const skip = () => {
       window.clearTimeout(leaveTimer)

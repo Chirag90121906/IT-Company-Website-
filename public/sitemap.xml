@@ -5,18 +5,29 @@
   <url><loc>https://project1-gamma-topaz.vercel.app/services</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/technology</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/lab</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/maturity</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/tools</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/roadmap</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/automation</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/proposal</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/experiences</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/command</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/studio</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/estimate</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/radar</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/book</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/industries</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/work</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/process</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/blog</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/careers</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/industries</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/contact</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/careers</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/blog</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/privacy</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/terms</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/cookie-policy</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/accessibility</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/disclaimer</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/security</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/work</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/services/custom-software</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/services/web-development</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/services/mobile-apps</loc></url>
@@ -27,6 +38,7 @@
   <url><loc>https://project1-gamma-topaz.vercel.app/services/data-analytics</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/services/cybersecurity</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/services/digital-transformation</loc></url>
+  <url><loc>https://project1-gamma-topaz.vercel.app/services/fintech-solutions</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/work/northstar-care</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/work/forma-finance</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/work/terra-atlas</loc></url>
@@ -43,11 +55,4 @@
   <url><loc>https://project1-gamma-topaz.vercel.app/careers/software-engineer</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/careers/ai-strategist</loc></url>
   <url><loc>https://project1-gamma-topaz.vercel.app/careers/delivery-lead</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/command</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/studio</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/fintech-solutions</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/cookie-policy</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/accessibility</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/security</loc></url>
-  <url><loc>https://project1-gamma-topaz.vercel.app/disclaimer</loc></url>
 </urlset>

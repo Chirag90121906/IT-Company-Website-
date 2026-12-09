@@ -27,8 +27,8 @@
   display: inline;
   opacity: 0;
   transform: none;
-  animation: heroWord 0.22s ease-out both;
-  animation-delay: calc(0.02s + var(--word-index, 0) * 20ms);
+  animation: heroWord 0.12s ease-out both;
+  animation-delay: calc(0.01s + var(--word-index, 0) * 10ms);
 }
 
 @keyframes heroWord {

@@ -87,12 +87,57 @@ export function AetheronAssistant() {
         return
       }
 
-      const data = (await response.json()) as { reply?: string }
-      if (!data.reply || typeof data.reply !== 'string') {
+      if (!response.body) {
         setError('The assistant returned an empty answer. Please try again.')
         return
       }
-      setMessages((current) => [...current, { role: 'assistant', content: data.reply as string }])
+
+      setMessages((current) => [...current, { role: 'assistant', content: '' }])
+      const reader = response.body.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ''
+      let reply = ''
+
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        buffer += decoder.decode(value, { stream: true })
+
+        let boundary
+        while ((boundary = buffer.indexOf('\n\n')) >= 0) {
+          const chunk = buffer.slice(0, boundary)
+          buffer = buffer.slice(boundary + 2)
+          for (const line of chunk.split('\n')) {
+            if (!line.startsWith('data:')) continue
+            const data = line.slice(5).trim()
+            if (!data || data === '[DONE]') continue
+            let parsed: { text?: string; error?: string }
+            try {
+              parsed = JSON.parse(data)
+            } catch {
+              continue
+            }
+            if (parsed.error) {
+              setError('The assistant could not answer that just now. Please try again or use the contact page.')
+              return
+            }
+            if (typeof parsed.text === 'string') {
+              reply += parsed.text
+              setMessages((current) => {
+                const next = [...current]
+                const last = next[next.length - 1]
+                if (last?.role === 'assistant') last.content = reply
+                return next
+              })
+            }
+          }
+        }
+      }
+
+      if (!reply.trim()) {
+        setError('The assistant returned an empty answer. Please try again.')
+        setMessages((current) => current.filter((_, index) => index !== current.length - 1 || current[current.length - 1].content.trim()))
+      }
     } catch {
       setError('The assistant is unreachable right now. Check your connection or use the contact page.')
     } finally {

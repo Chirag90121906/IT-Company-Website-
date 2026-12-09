@@ -43,6 +43,8 @@ export function SiteFooter() {
   const [open, setOpen] = useState(false)
   const [saved, setSaved] = useState<CookiePreferences>(readPreferences)
   const [draft, setDraft] = useState<CookiePreferences>(saved)
+  const [consentOpen, setConsentOpen] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -64,6 +66,48 @@ export function SiteFooter() {
       /* storage can be unavailable; preferences simply stay in memory */
     }
     closePanel()
+  }
+
+  const persistPreferences = useCallback((next: CookiePreferences) => {
+    setSaved(next)
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(next))
+    } catch {
+      /* storage can be unavailable; preferences simply stay in memory */
+    }
+  }, [])
+
+  const acceptAllCookies = () => {
+    persistPreferences({ analytics: true, preferences: true })
+    setConsentOpen(false)
+  }
+
+  const rejectOptionalCookies = () => {
+    persistPreferences({ analytics: false, preferences: false })
+    setConsentOpen(false)
+  }
+
+  useEffect(() => {
+    try {
+      if (!window.localStorage.getItem(storageKey)) setConsentOpen(true)
+    } catch {
+      setConsentOpen(true)
+    }
+    const stored = window.localStorage.getItem('aetheron-reduce-motion')
+    const enabled = stored === 'true' || (stored === null && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    setReduceMotion(enabled)
+    document.documentElement.toggleAttribute('data-reduce-motion', enabled)
+  }, [])
+
+  const toggleReduceMotion = () => {
+    const next = !reduceMotion
+    setReduceMotion(next)
+    document.documentElement.toggleAttribute('data-reduce-motion', next)
+    try {
+      window.localStorage.setItem('aetheron-reduce-motion', String(next))
+    } catch {
+      /* ignore */
+    }
   }
 
   useEffect(() => {
@@ -163,6 +207,9 @@ export function SiteFooter() {
             >
               Customize Cookies
             </button>
+            <button type="button" className="site-footer-link" onClick={toggleReduceMotion} aria-pressed={reduceMotion}>
+              {reduceMotion ? 'Motion on' : 'Reduce motion'}
+            </button>
           </nav>
         </div>
 
@@ -182,6 +229,21 @@ export function SiteFooter() {
           ))}
         </nav>
       </div>
+
+      <div className="site-footer-built">
+        <span>Built with React, TypeScript, Vite, React Router, and Vercel.</span>
+      </div>
+
+      {consentOpen && (
+        <div className="cookie-banner" role="dialog" aria-label="Cookie consent">
+          <p>We use optional analytics and preference storage only after consent.</p>
+          <div className="cookie-banner-actions">
+            <button type="button" onClick={rejectOptionalCookies}>Reject optional</button>
+            <button type="button" onClick={() => { setDraft(saved); openPanel() }}>Customize</button>
+            <button type="button" className="button-primary" onClick={acceptAllCookies}>Accept all</button>
+          </div>
+        </div>
+      )}
 
       {open && (
         <div

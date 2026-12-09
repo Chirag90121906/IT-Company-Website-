@@ -27,6 +27,7 @@ function storedTheme(): Theme | null {
 }
 
 function initialTheme(): Theme {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return 'dark'
   const attribute = document.documentElement.dataset.theme
   if (attribute === 'dark' || attribute === 'light') return attribute
   return storedTheme() ?? systemTheme()

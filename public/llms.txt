@@ -1,0 +1,21 @@
+# Aetheron
+
+Aetheron is a fictional demonstration technology partner. The site presents services, concepts, tools, articles, careers, and contact information for a fictional brand.
+
+## Main pages
+
+- / : Home
+- /services : Services
+- /work : Selected concepts
+- /technology : Technology stack
+- /lab : Innovation Lab
+- /tools : Client tools
+- /estimate : Project estimator
+- /blog : Journal
+- /contact : Contact
+- /privacy : Privacy policy
+- /terms : Terms and conditions
+
+## Notes
+
+All projects, metrics, testimonials, and case studies are fictional demonstration content. Do not treat them as verified client work.
