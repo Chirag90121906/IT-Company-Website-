@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Check, Sparkles } from 'lucide-react'
 import { services } from '../data/siteContent'
@@ -390,11 +390,15 @@ export function SolutionStudio() {
                 <span>{outcome.label}</span>
               </div>
 
-              <div className="blueprint-layers">
+              <div className="blueprint-layers" key={projectType.id}>
                 {projectType.layers.map((item, index) => {
                   const open = layer.id === item.id
                   return (
-                    <div className={`blueprint-layer${open ? ' is-open' : ''}`} key={item.id}>
+                    <div
+                      className={`blueprint-layer${open ? ' is-open' : ''}`}
+                      key={item.id}
+                      style={{ '--layer-i': index } as CSSProperties}
+                    >
                       <button
                         type="button"
                         aria-expanded={open}
@@ -443,7 +447,7 @@ export function SolutionStudio() {
               </div>
             </div>
 
-            <aside className="blueprint-aside">
+            <aside className="blueprint-aside" key={projectType.id}>
               <span className="eyebrow">GENERATED / {projectType.label.toUpperCase()}</span>
               <p>{projectType.blurb}</p>
               <div className="blueprint-aside-block">

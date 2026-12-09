@@ -219,6 +219,15 @@ function Universe() {
     .map((slug) => services.find((service) => service.slug === slug))
     .filter((service): service is (typeof services)[number] => Boolean(service))
   const concept = projects.find((project) => project.slug === active.concept)
+  const connectedIds = new Set(
+    domains
+      .filter(
+        (domain) =>
+          domain.id !== active.id &&
+          domain.services.some((service) => active.services.includes(service)),
+      )
+      .map((domain) => domain.id),
+  )
 
   return (
     <section className="universe section-pad" aria-labelledby="universe-title">
@@ -257,6 +266,21 @@ function Universe() {
                 />
               )
             })}
+            {(() => {
+              const [x, y] = nodePositions[activeId]
+              return (
+                <>
+                  <circle className="universe-signal" r="1.15">
+                    <animateMotion
+                      dur="2.6s"
+                      repeatCount="indefinite"
+                      path={`M50,50 L${x},${y}`}
+                    />
+                  </circle>
+                  <circle className="universe-target" cx={x} cy={y} r="3.4" />
+                </>
+              )
+            })()}
           </svg>
 
           <div className="universe-core" aria-hidden="true">
@@ -272,7 +296,7 @@ function Universe() {
               <button
                 key={domain.id}
                 type="button"
-                className={`universe-node${domain.id === activeId ? ' is-active' : ''}`}
+                className={`universe-node${domain.id === activeId ? ' is-active' : ''}${connectedIds.has(domain.id) ? ' is-linked' : ''}`}
                 style={{ '--nx': `${x}%`, '--ny': `${y}%` } as CSSProperties}
                 aria-pressed={domain.id === activeId}
                 onClick={() => setActiveId(domain.id)}
@@ -284,7 +308,7 @@ function Universe() {
           })}
         </div>
 
-        <div className="universe-panel" aria-live="polite">
+        <div className="universe-panel" key={active.id} aria-live="polite">
           <span className="eyebrow">DOMAIN / {active.short.toUpperCase()}</span>
           <h3>{active.label}</h3>
           <p>{active.blurb}</p>

@@ -771,3 +771,37 @@ Verification:
 - Production deployment: https://project1-gamma-topaz.vercel.app/work
 - The preview browser pauses CSS animations, so reveal and hover smoothness were
   not observed; final layout, image fit and computed styles were checked.
+
+## Advanced interaction motion (2026-12-09)
+
+Implemented:
+- Navigation: one active section, staggered mega-menu items, connected rail,
+  scrollable long panel, keyboard open/close and focus return.
+- Mission Control signal travel, target pulse and linked-domain highlights.
+- Solution Studio blueprint assembly and recommended-tool stagger.
+- Opportunity Mapper step transitions and report reveal.
+- Architecture Explorer trace spine and panel transition.
+- Automation Playground execution signals, failure path, keyboard connection,
+  drag fix and horizontally scrollable mobile canvas.
+- Digital Twin comparison bars and value transitions.
+- Innovation Lab progressive chart drawing.
+- Work filter transition, rail drag, dot indicators and case-study reveal.
+- Global Presence map arcs and footer pointer-responsive data waves.
+- Local SVG favicon; no new runtime dependencies.
+
+Verification:
+- `npm run build` passes; 58 routes prerendered.
+- All 58 routes pass at 1440 px and 390 px: HTTP 200, rendered main content,
+  no console errors and no horizontal overflow.
+- Key routes pass at 768 px and 1024 px with no horizontal overflow.
+- Navigation, Mission Control, Studio, Opportunity Mapper, Architecture Explorer,
+  Automation Playground, Digital Twin, Innovation Lab, Work rail/filter and
+  Global Presence interactions were exercised with Playwright.
+- Reduced motion: route animation is 0s, text is visible and no page overflows.
+- Local `/work` Lighthouse: Performance 100, Accessibility 100, Best Practices
+  100, SEO 100, LCP 1.1s, CLS 0.005, TBT 0ms.
+- Local homepage Lighthouse: Performance 94–95, Accessibility 100, Best
+  Practices 100, SEO 100, LCP 3.0–3.1s, CLS 0, TBT 0ms.
+- Production baseline homepage before this change: Performance 88, LCP 3.7s.
+- Production deployment and live verification are pending at the time of this
+  task update.

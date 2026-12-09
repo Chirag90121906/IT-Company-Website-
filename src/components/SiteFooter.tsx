@@ -145,6 +145,13 @@ export function SiteFooter() {
 
   return (
     <footer className="site-footer">
+      <div className="footer-waves" aria-hidden="true">
+        <svg viewBox="0 0 1200 320" preserveAspectRatio="none">
+          <path d="M-40 150 C 180 70 360 230 600 150 S 1020 70 1240 150" />
+          <path d="M-40 190 C 200 110 380 270 620 190 S 1040 110 1240 190" />
+          <path d="M-40 230 C 220 150 400 310 640 230 S 1060 150 1240 230" />
+        </svg>
+      </div>
       <div className="site-footer-telemetry" aria-hidden="true">
         <span>PLATFORM / AETHERON-01</span>
         <i className="telemetry-rule" />

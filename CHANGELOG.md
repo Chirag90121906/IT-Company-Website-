@@ -26,6 +26,9 @@
 - Replaced the portfolio photography with six new 4:3 editorial images for finance, climate, logistics, education, wellness and healthcare. Added local WebP files at 480, 800 and 1184 px, responsive `srcset` values and per-image focal points.
 - Fixed portfolio image framing: `object-fit: cover`, 4:3 card media, consistent card heights, contained hover zoom and readable overlays. Updated the project rail and case-study hero to use the same media.
 - Fixed two accessibility findings on the Work page: the scramble label no longer uses `aria-label` on a plain span, and project-card accessible names now include the visible category and fictional-concept text.
+- Added an advanced interaction motion layer: staggered mega-menu items with a connected rail, one active navigation section, Mission Control signal travel and linked-domain highlights, blueprint assembly, Opportunity Mapper step and report reveals, Architecture Explorer trace spine, Automation Playground execution signals and failure path, Digital Twin comparison bars, progressive Lab charts, Work filter and rail motion, case-study reveal, Global Presence map arcs and footer data waves.
+- Added mouse drag and dot indicators to the portfolio rail, keyboard node connection and scrollable mobile canvas to the Automation Playground, and a local SVG favicon.
+- Kept all new motion on CSS transforms, opacity, clip paths and SVG, with reduced-motion fallbacks. No new runtime dependencies were added.
 
 ## Earlier
 

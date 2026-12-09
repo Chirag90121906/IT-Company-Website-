@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent, FocusEvent } from 'react'
+import type { CSSProperties, KeyboardEvent, FocusEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 
@@ -86,8 +86,16 @@ export function NavigationDropdown({ section, active }: NavigationDropdownProps)
           <span className="cnav-panel-label">
             {section.label.toUpperCase()} / {String(section.items.length).padStart(2, '0')}
           </span>
-          {section.items.map((item) => (
-            <Link className="cnav-panel-item" to={item.to} key={item.to} onClick={close}>
+          <span className="cnav-panel-rail" aria-hidden="true" />
+          {section.items.map((item, index) => (
+            <Link
+              className="cnav-panel-item"
+              to={item.to}
+              key={item.to}
+              onClick={close}
+              aria-current={pathname === item.to ? 'page' : undefined}
+              style={{ '--nav-i': index } as CSSProperties}
+            >
               <span>
                 {item.label}
                 <small>{item.description}</small>

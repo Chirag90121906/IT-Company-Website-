@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { projects } from '../data/siteContent'
@@ -11,6 +12,10 @@ export function ProjectRail() {
   const [progress, setProgress] = useState(0)
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const dragStartX = useRef<number | null>(null)
+  const dragStartScroll = useRef(0)
+  const moved = useRef(false)
 
   const update = useCallback(() => {
     const node = trackRef.current
@@ -43,6 +48,46 @@ export function ProjectRail() {
     node.scrollBy({ left: direction * distance, behavior: 'smooth' })
   }
 
+  const goTo = (index: number) => {
+    const node = trackRef.current
+    if (!node) return
+    const card = node.querySelector<HTMLElement>('.rail-card')
+    const distance = card ? card.offsetWidth + 16 : node.clientWidth * 0.8
+    node.scrollTo({ left: index * distance, behavior: 'smooth' })
+  }
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return
+    const node = trackRef.current
+    if (!node) return
+    dragStartX.current = event.clientX
+    dragStartScroll.current = node.scrollLeft
+    moved.current = false
+    setDragging(true)
+  }
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const node = trackRef.current
+    if (!node || dragStartX.current === null) return
+    const delta = event.clientX - dragStartX.current
+    if (Math.abs(delta) > 4) moved.current = true
+    node.scrollLeft = dragStartScroll.current - delta
+  }
+
+  const endDrag = () => {
+    dragStartX.current = null
+    setDragging(false)
+  }
+
+  const onClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (!moved.current) return
+    event.preventDefault()
+    event.stopPropagation()
+    moved.current = false
+  }
+
+  const activeIndex = Math.round(progress * Math.max(projects.length - 1, 0))
+
   return (
     <section className="project-rail section-pad" aria-labelledby="project-rail-title">
       <div className="section-kicker">
@@ -65,7 +110,17 @@ export function ProjectRail() {
         </div>
       </div>
 
-      <div className="rail-viewport" ref={trackRef} tabIndex={0} aria-label="Horizontal portfolio showcase">
+      <div
+        className={`rail-viewport${dragging ? ' is-dragging' : ''}`}
+        ref={trackRef}
+        tabIndex={0}
+        aria-label="Horizontal portfolio showcase"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerLeave={endDrag}
+        onClickCapture={onClickCapture}
+      >
         <div className="rail-track">
           {projects.map((project, index) => {
             const media = getProjectMedia(project.slug)
@@ -106,6 +161,20 @@ export function ProjectRail() {
 
       <div className="rail-progress" aria-hidden="true">
         <span style={{ transform: `scaleX(${Math.max(progress, 0.06)})` }} />
+      </div>
+      <div className="rail-dots" role="group" aria-label="Portfolio position">
+        {projects.map((project, index) => (
+          <button
+            key={project.slug}
+            type="button"
+            className={activeIndex === index ? 'is-active' : undefined}
+            aria-label={`Go to ${project.name}`}
+            aria-current={activeIndex === index ? 'true' : undefined}
+            onClick={() => goTo(index)}
+          >
+            <span />
+          </button>
+        ))}
       </div>
       <p className="rail-note">Fictional demonstration concepts. Drag, swipe or use the arrows to browse.</p>
     </section>

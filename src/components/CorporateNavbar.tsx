@@ -169,6 +169,9 @@ export function CorporateNavbar() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  const activeSectionId =
+    sections.find((section) => section.items.some((item) => matchesRoute(pathname, item.to)))?.id ?? null
+
   const closeSearch = useCallback(() => {
     setSearchOpen(false)
     window.requestAnimationFrame(() => searchButtonRef.current?.focus())
@@ -190,7 +193,7 @@ export function CorporateNavbar() {
                 <NavigationDropdown
                   key={section.id}
                   section={section}
-                  active={section.items.some((item) => matchesRoute(pathname, item.to))}
+                  active={section.id === activeSectionId}
                 />
               ))}
             </ul>

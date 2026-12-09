@@ -57,6 +57,39 @@
 - Project card pointer movement writes `--glare-x` and `--glare-y` and applies the perspective tilt.
 - The preview browser pauses CSS animations, so motion smoothness was not observed; final states, transforms and computed styles were checked.
 
+## Advanced interaction motion (2026-12-09)
+
+- Navigation: one active section at a time, staggered mega-menu items, a connected vertical rail, a scrollable panel for long menus, and keyboard open/close with focus return.
+- Mission Control: a travelling signal on the active domain line, a target pulse, linked-domain highlights and a panel transition on selection.
+- Solution Studio: blueprint layers assemble in sequence, the aside and recommended tools stagger in, and changing the project shape replays the assembly.
+- Opportunity Mapper: step content transitions, the progress bar eases, and report cards and roadmap steps reveal in order.
+- Architecture Explorer: an animated layer spine follows the request trace, the running layer pulses, and the detail panel transitions.
+- Automation Playground: execution signals travel along active edges, active/completed/failed states are distinct, a failure path stops the run, node dragging works with scroll, and the mobile canvas scrolls horizontally.
+- Digital Twin: comparison bars animate from the simulation values, and readout values transition when inputs change.
+- Innovation Lab: the data chart draws progressively, points and area reveal, and the chart redraws when the metric or window changes.
+- Work: filtered results transition in, the rail supports mouse drag and swipe, dot indicators jump to a project, and case-study media reveals with a clip transition.
+- Global Presence: map arcs draw between the hub and demonstration locations, and active-region arcs brighten.
+- Footer: a lightweight pointer-responsive data-wave layer, disabled for touch and reduced-motion users.
+- Added a local SVG favicon to remove the only console 404.
+
+## Advanced motion checks
+
+- `npm run build` passes, including the SSR build and 58 prerendered routes.
+- All 58 routes pass at 1440 px and 390 px: HTTP 200, rendered main content, no console errors and no horizontal overflow.
+- Key routes pass at 768 px and 1024 px with no horizontal overflow.
+- Navigation: one active section, mega-menu opens with 16 items, rail draws, ArrowDown focuses the first link, Escape closes and returns focus.
+- Mission Control: selecting a domain shows the signal, target and linked nodes; the panel updates.
+- Solution Studio: five blueprint layers render and the assembly animation replays when the project shape changes.
+- Opportunity Mapper: the three steps complete and the report renders with priority cards.
+- Architecture Explorer: trace advances the selected layer, passed layers and spine height.
+- Automation Playground: a normal run completes all six nodes; failure mode marks one node as failed and stops; drag moves a node without starting a connection; keyboard Enter starts a connection.
+- Digital Twin: changing demand updates handled, backlog and bar widths.
+- Innovation Lab: changing the metric redraws the chart and updates the latest value.
+- Work: filtering to FinTech shows one project; rail drag scrolls the track; the third dot scrolls to Relay Works.
+- Global Presence: selecting Europe highlights three map arcs and updates the region panel.
+- Reduced motion: route animation is 0s, text is visible, and no page overflows.
+- Dark and light themes both render the navigation panel and map correctly.
+
 ## Lighthouse results
 
 Local homepage, best of two runs:
@@ -110,6 +143,26 @@ Production `/experiences` after the motion upgrade, mobile:
 - Best Practices: 100
 - SEO: 100
 - LCP: 1.9s
+- CLS: 0
+- TBT: 0ms
+
+Local `/work` after the advanced motion layer:
+
+- Performance: 100
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
+- LCP: 1.1s
+- CLS: 0.005
+- TBT: 0ms
+
+Local homepage after the advanced motion layer:
+
+- Performance: 94–95
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
+- LCP: 3.0–3.1s
 - CLS: 0
 - TBT: 0ms
 

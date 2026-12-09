@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Activity,
@@ -182,7 +183,10 @@ export function ArchitectureExplorer() {
         </div>
       </div>
 
-      <div className="arch-stage">
+      <div className="arch-stage" data-trace={trace !== null ? 'running' : 'idle'}>
+        <span className="arch-spine" aria-hidden="true">
+          <i style={{ '--arch-progress': `${trace === null ? 0 : ((trace + 1) / layers.length) * 100}%` } as CSSProperties} />
+        </span>
         <ol className="arch-layers" aria-label="Architecture layers">
           {layers.map((layer, index) => {
             const Icon = layer.icon

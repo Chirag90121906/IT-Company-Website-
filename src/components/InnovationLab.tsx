@@ -262,12 +262,12 @@ function DataDemo() {
           </div>
         </div>
 
-        <svg viewBox="0 0 380 200" className="lab-chart" role="img" aria-label={`${metric.label} sample trend chart`}>
+        <svg key={`${metricId}-${windowSize}`} viewBox="0 0 380 200" className="lab-chart is-drawing" role="img" aria-label={`${metric.label} sample trend chart`}>
           {[50, 90, 130, 170].map((y) => (
             <line key={y} x1="26" y1={y} x2="354" y2={y} className="lab-gridline" />
           ))}
-          <polygon points={`26,170 ${points} 354,170`} className="lab-area" />
-          <polyline points={points} className="lab-line" />
+          <polygon points={`26,170 ${points} 354,170`} className="lab-area" pathLength={1} />
+          <polyline points={points} className="lab-line" pathLength={1} />
           {shown.map((value, index) => {
             const x = 26 + (index / Math.max(shown.length - 1, 1)) * 328
             const y = 170 - ((value - min) / Math.max(max - min, 1)) * 120

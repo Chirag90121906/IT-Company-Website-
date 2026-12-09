@@ -113,24 +113,43 @@ export function DigitalTwinDemo() {
       <div className="twin-readouts" aria-live="polite">
         <div>
           <span>Handled / day</span>
-          <strong>{handled}</strong>
+          <strong className="twin-value" key={handled}>{handled}</strong>
           <small>of {demand} received</small>
         </div>
         <div>
           <span>Backlog</span>
-          <strong>{backlog}</strong>
+          <strong className="twin-value" key={`backlog-${backlog}`}>{backlog}</strong>
           <small>{backlog ? 'orders accumulating' : 'no queue at this setting'}</small>
         </div>
         <div>
           <span>Modelled cycle</span>
-          <strong>{cycle.toFixed(1)}h</strong>
+          <strong className="twin-value" key={`cycle-${cycle.toFixed(1)}`}>{cycle.toFixed(1)}h</strong>
           <small>same-day at under 24h</small>
         </div>
         <div>
           <span>Utilisation</span>
-          <strong>{utilisation}%</strong>
+          <strong className="twin-value" key={`util-${utilisation}`}>{utilisation}%</strong>
           <small>{backlog ? 'over capacity' : tight ? 'little headroom' : 'headroom available'}</small>
         </div>
+      </div>
+
+      <div
+        className="twin-chart"
+        role="img"
+        aria-label={`Demand ${demand}, capacity ${capacity}, handled ${handled}, backlog ${backlog}`}
+      >
+        {[
+          { label: 'Demand', value: demand, tone: 'demand' },
+          { label: 'Capacity', value: capacity, tone: 'capacity' },
+          { label: 'Handled', value: handled, tone: 'handled' },
+          { label: 'Backlog', value: backlog, tone: backlog ? 'backlog is-warn' : 'backlog' },
+        ].map((row) => (
+          <div className={`twin-chart-row is-${row.tone}`} key={row.label}>
+            <span>{row.label}</span>
+            <i><b style={{ width: `${Math.min(100, (row.value / 1200) * 100)}%` }} /></i>
+            <strong>{row.value}</strong>
+          </div>
+        ))}
       </div>
 
       <div className="twin-lenses">

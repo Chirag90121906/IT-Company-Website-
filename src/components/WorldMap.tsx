@@ -106,6 +106,22 @@ export function WorldMap({
     [offices],
   )
 
+  const connectionPaths = useMemo(() => {
+    const hub = markerPositions[0]
+    if (!hub) return []
+    return markerPositions.slice(1).map(({ office, point }, index) => {
+      const midX = (hub.point.x + point.x) / 2
+      const lift = Math.min(70, Math.abs(hub.point.x - point.x) * 0.22)
+      const midY = Math.min(hub.point.y, point.y) - lift
+      return {
+        id: office.id,
+        region: office.region,
+        d: `M${hub.point.x},${hub.point.y} Q${midX},${midY} ${point.x},${point.y}`,
+        delay: index * 0.12,
+      }
+    })
+  }, [markerPositions])
+
   return (
     <div className="wmap-stage">
       <svg
@@ -153,6 +169,18 @@ export function WorldMap({
 
           <g className="wmap-countries" aria-hidden="true" onClick={onClearSelection}>
             {countryPaths}
+          </g>
+
+          <g className="wmap-connections" aria-hidden="true">
+            {connectionPaths.map((path) => (
+              <path
+                key={path.id}
+                d={path.d}
+                pathLength={1}
+                className={activeRegion && path.region === activeRegionId ? 'is-active' : undefined}
+                style={{ animationDelay: `${path.delay}s` }}
+              />
+            ))}
           </g>
 
           <g

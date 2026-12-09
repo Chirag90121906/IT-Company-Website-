@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -288,7 +289,7 @@ export function OpportunityMapper() {
           </p>
         </div>
 
-        <div className="opportunity-report" aria-live="polite">
+        <div className="opportunity-report is-revealed" aria-live="polite">
           <div className="opportunity-summary">
             <div>
               <span>Industry</span>
@@ -312,7 +313,7 @@ export function OpportunityMapper() {
             <span className="eyebrow">01 / PRIORITY OPPORTUNITIES</span>
             <div className="opportunity-list">
               {priority.map((challenge, index) => (
-                <article key={challenge.id}>
+                <article key={challenge.id} style={{ '--opp-i': index } as CSSProperties}>
                   <span className="opportunity-index">{String(index + 1).padStart(2, '0')}</span>
                   <div>
                     <h3>{challenge.label}</h3>
@@ -410,6 +411,7 @@ export function OpportunityMapper() {
 
       <div className="opportunity-shell">
         <div className="opportunity-panel">
+          <div className="opportunity-step-body" key={step}>
           {step === 0 && (
             <>
               <span className="eyebrow">STEP 01 / CONTEXT</span>
@@ -497,6 +499,7 @@ export function OpportunityMapper() {
               </div>
             </>
           )}
+          </div>
 
           {error && <p className="opportunity-error" role="alert">{error}</p>}
 

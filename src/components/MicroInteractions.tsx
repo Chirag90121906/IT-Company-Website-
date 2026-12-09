@@ -141,6 +141,19 @@ export function MicroInteractions() {
       const textField = target.closest('input, textarea, select, [contenteditable="true"]')
       ring.classList.toggle('is-active', Boolean(interactive))
       ring.classList.toggle('is-text', Boolean(textField))
+
+      const footer = target.closest<HTMLElement>('.site-footer')
+      if (footer) {
+        const rect = footer.getBoundingClientRect()
+        const x = (event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5
+        const y = (event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5
+        footer.style.setProperty('--wave-x', x.toFixed(3))
+        footer.style.setProperty('--wave-y', y.toFixed(3))
+      } else {
+        const siteFooter = document.querySelector<HTMLElement>('.site-footer')
+        siteFooter?.style.setProperty('--wave-x', '0')
+        siteFooter?.style.setProperty('--wave-y', '0')
+      }
     }
     const onCursorDown = () => ring.classList.add('is-press')
     const onCursorUp = () => ring.classList.remove('is-press')
@@ -148,6 +161,9 @@ export function MicroInteractions() {
       dot.style.opacity = '0'
       ring.style.opacity = '0'
       cursorVisible = false
+      const footer = document.querySelector<HTMLElement>('.site-footer')
+      footer?.style.setProperty('--wave-x', '0')
+      footer?.style.setProperty('--wave-y', '0')
     }
 
     const cursorLoop = () => {
