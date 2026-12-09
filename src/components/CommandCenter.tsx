@@ -8,8 +8,11 @@ import {
   BrainCircuit,
   Cloud,
   Code2,
+  Cpu,
+  Globe2,
   Landmark,
   Search,
+  ShieldCheck,
   Workflow,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -101,15 +104,54 @@ const domains: Domain[] = [
     concept: 'relay-works',
     experiment: 'Workflow runner',
   },
+  {
+    id: 'ml',
+    label: 'Machine Learning',
+    short: 'ML',
+    icon: Cpu,
+    blurb:
+      'Models are only useful when the data, evaluation and operating path around them are honest. Start with one decision, not a platform.',
+    services: ['artificial-intelligence', 'data-analytics'],
+    tools: ['Python', 'scikit-learn', 'MLOps', 'Evaluation', 'Feature stores'],
+    concept: 'northstar-care',
+    experiment: 'Neural network explorer',
+  },
+  {
+    id: 'security',
+    label: 'Cybersecurity',
+    short: 'Security',
+    icon: ShieldCheck,
+    blurb:
+      'Security is a team practice: clear ownership, safe defaults, proportionate controls and a tested path when something goes wrong.',
+    services: ['cybersecurity', 'cloud-devops'],
+    tools: ['Threat modelling', 'IAM', 'Dependency checks', 'Audit logs', 'Incident response'],
+    concept: 'forma-finance',
+    experiment: 'Payment authorisation simulator',
+  },
+  {
+    id: 'transformation',
+    label: 'Digital Transformation',
+    short: 'Transformation',
+    icon: Globe2,
+    blurb:
+      'A sequenced path from legacy constraints to a workable target state, with the operating model and people included in the plan.',
+    services: ['digital-transformation', 'custom-software'],
+    tools: ['Discovery', 'Roadmaps', 'Change management', 'Metrics', 'Governance'],
+    concept: 'relay-works',
+    experiment: 'Digital twin',
+  },
 ]
 
 const nodePositions: Record<string, [number, number]> = {
-  ai: [50, 9],
-  fintech: [83, 28],
-  cloud: [83, 72],
-  software: [50, 91],
-  data: [17, 72],
-  automation: [17, 28],
+  ai: [50, 7],
+  ml: [78, 16],
+  fintech: [93, 38],
+  cloud: [88, 68],
+  software: [66, 90],
+  data: [38, 92],
+  automation: [14, 72],
+  security: [7, 42],
+  transformation: [22, 16],
 }
 
 const experiments = [
@@ -181,15 +223,15 @@ function Universe() {
   return (
     <section className="universe section-pad" aria-labelledby="universe-title">
       <div className="section-kicker">
-        <span>AETHERON DIGITAL UNIVERSE</span>
-        <span>CONNECTED DOMAINS · EXPLORE EACH ONE</span>
+        <span>AETHERON MISSION CONTROL</span>
+        <span>NINE CONNECTED DOMAINS · EXPLORE EACH ONE</span>
       </div>
 
       <div className="universe-head">
         <h2 id="universe-title">
           One ecosystem.
           <br />
-          <em>Six connected domains.</em>
+          <em>Nine connected domains.</em>
         </h2>
         <p>
           A working map of how the disciplines meet. Select a domain to see the capabilities,

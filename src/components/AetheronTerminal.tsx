@@ -17,6 +17,8 @@ const commands = [
   { name: 'technology', note: 'open the technology ecosystem', to: '/technology' },
   { name: 'studio', note: 'build a project brief', to: '/studio' },
   { name: 'command', note: 'open the digital universe', to: '/command' },
+  { name: 'mission', note: 'open Mission Control', to: '/mission-control' },
+  { name: 'opportunity', note: 'map a business opportunity', to: '/opportunity' },
   { name: 'about', note: 'read about Aetheron', to: '/about' },
   { name: 'contact', note: 'start a conversation', to: '/contact' },
   { name: 'clear', note: 'clear the terminal' },

@@ -473,6 +473,23 @@
   outline-offset: 3px;
 }
 
+.arch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.arch-reset {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.arch-reset:hover {
+  border-color: rgba(163, 255, 203, 0.45);
+  color: var(--mint);
+}
+
 .arch-stage {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);

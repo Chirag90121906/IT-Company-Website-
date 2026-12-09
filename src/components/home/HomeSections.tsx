@@ -168,9 +168,9 @@ function Thinking() {
           id="thinking-panel"
           role="tabpanel"
           aria-labelledby={`thinking-tab-${active}`}
+          data-index={String(active + 1).padStart(2, '0')}
           key={step.label}
         >
-          <span className="home-thinking-index" aria-hidden="true">{String(active + 1).padStart(2, '0')}</span>
           <p className="eyebrow">{step.note}</p>
           <h3>{step.title}</h3>
           <p>{step.copy}</p>

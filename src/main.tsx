@@ -22,6 +22,7 @@ import './styles/estimator.css'
 import './styles/assistant.css'
 import './styles/platform.css'
 import './styles/next.css'
+import './styles/opportunity.css'
 
 const rootElement = document.getElementById('root')!
 const app = <React.StrictMode><ThemeProvider><BrowserRouter><App /></BrowserRouter></ThemeProvider></React.StrictMode>

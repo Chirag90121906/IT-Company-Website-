@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  Activity,
   ArrowRight,
   Cloud,
   Database,
+  KeyRound,
   Monitor,
+  Plug,
   Route,
   Server,
   ShieldCheck,
@@ -47,6 +50,17 @@ const layers: Layer[] = [
     guardrail: 'Every request is untrusted until the server has authenticated and validated it.',
   },
   {
+    id: 'auth',
+    label: 'Authentication',
+    icon: KeyRound,
+    role: 'Identity and access decisions',
+    summary:
+      'Establishes who is calling, what they may do and how long the session lasts. Authorization is checked again where the data lives.',
+    responsibilities: ['Sign-in and session lifecycle', 'Role and ownership checks', 'Least-privilege access tokens'],
+    tools: ['OAuth 2.0', 'OIDC', 'HttpOnly cookies', 'RBAC'],
+    guardrail: 'A client-supplied user id is never trusted as proof of identity.',
+  },
+  {
     id: 'backend',
     label: 'Backend',
     icon: Server,
@@ -69,6 +83,28 @@ const layers: Layer[] = [
     guardrail: 'Ownership is checked on every read and write — never trusted from the client.',
   },
   {
+    id: 'integrations',
+    label: 'External integrations',
+    icon: Plug,
+    role: 'Controlled connections to other systems',
+    summary:
+      'Calls third-party services through explicit contracts, with timeouts, retries, idempotency and a fallback when the provider is unavailable.',
+    responsibilities: ['Versioned provider contracts', 'Retries and idempotency', 'Failure and fallback paths'],
+    tools: ['REST', 'Webhooks', 'Queues', 'API gateways'],
+    guardrail: 'Provider secrets stay server-side and every outbound call has a timeout.',
+  },
+  {
+    id: 'security',
+    label: 'Security systems',
+    icon: ShieldCheck,
+    role: 'Controls that protect the whole path',
+    summary:
+      'Threat modelling, dependency checks, audit events and incident paths sit across the system rather than in one box.',
+    responsibilities: ['Threat model and secure defaults', 'Audit and alerting', 'Incident response path'],
+    tools: ['SAST', 'Dependency scanning', 'WAF', 'Audit logs'],
+    guardrail: 'Security controls must be tested, owned and reviewed — not only documented.',
+  },
+  {
     id: 'cloud',
     label: 'Cloud',
     icon: Cloud,
@@ -78,6 +114,17 @@ const layers: Layer[] = [
     responsibilities: ['Managed runtime and networking', 'Repeatable deployments', 'Observability and cost visibility'],
     tools: ['AWS', 'Azure', 'Google Cloud', 'Terraform'],
     guardrail: 'Least-privilege identities, encrypted secrets and tested recovery are part of the design.',
+  },
+  {
+    id: 'data-flow',
+    label: 'Data communication',
+    icon: Activity,
+    role: 'How information moves and stays consistent',
+    summary:
+      'Requests, events and background jobs carry data between layers. Contracts, ordering and observability keep that movement understandable.',
+    responsibilities: ['Request and event contracts', 'Retries, ordering and idempotency', 'Tracing and operational signals'],
+    tools: ['JSON', 'Events', 'Queues', 'OpenTelemetry'],
+    guardrail: 'Every hop needs a timeout, a trace and a defined failure state.',
   },
 ]
 
@@ -117,16 +164,21 @@ export function ArchitectureExplorer() {
         <h2 id="arch-title">
           One request.
           <br />
-          <em>Five clear layers.</em>
+          <em>Nine clear layers.</em>
         </h2>
         <div>
           <p>
             Follow a typical request from the interface to the data it depends on. Each layer carries
             a distinct responsibility — and a distinct boundary.
           </p>
-          <button type="button" className="arch-trace" onClick={startTrace}>
-            Trace a request <ArrowRight size={15} aria-hidden="true" />
-          </button>
+          <div className="arch-actions">
+            <button type="button" className="arch-trace" onClick={startTrace}>
+              Trace a request <ArrowRight size={15} aria-hidden="true" />
+            </button>
+            <button type="button" className="arch-trace arch-reset" onClick={() => { setSelected(0); setTrace(null) }}>
+              Reset
+            </button>
+          </div>
         </div>
       </div>
 

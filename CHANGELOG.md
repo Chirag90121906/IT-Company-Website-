@@ -2,7 +2,7 @@
 
 ## 2026-12-09
 
-- Added static generation for 56 public routes using a Vite SSR build and a prerender script.
+- Added static generation for 58 public routes using a Vite SSR build and a prerender script.
 - Made route metadata render on the server: title, description, canonical URL, Open Graph, Twitter, and JSON-LD.
 - Added per-route branded Open Graph images via `/api/og`.
 - Completed sitemap, robots, llms.txt, and security.txt.
@@ -10,3 +10,14 @@
 - Moved the AI assistant API to Anthropic with streaming responses.
 - Added structured data, skip link, status page, cookie consent, and reduced-motion toggle.
 - Added design-token, accessibility, and performance improvements.
+- Expanded Command Center into AETHERON Mission Control with nine connected domains.
+- Added `/mission-control` and `/opportunity` routes, navigation, search and sitemap entries.
+- Added the AI Opportunity Mapper: a three-step rule-based assessment with a downloadable report and contact-form handoff. No AI model is called.
+- Expanded Architecture Explorer to nine layers, including authentication, external integrations, security systems and data communication.
+- Deferred non-critical client enhancements to reduce initial main-thread work.
+- Fixed the duplicate `postbuild` script, removed unused `@vercel/og`, and added `sharp` as a direct dependency.
+- Fixed home-thinking contrast by moving the decorative index to a pseudo-element and removing opacity from the panel entrance animation.
+
+## Earlier
+
+- Static generation, route metadata, OG images, security headers, Anthropic assistant, structured data, accessibility, status page, cookie consent, and reduced-motion support.

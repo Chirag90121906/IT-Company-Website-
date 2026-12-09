@@ -17,6 +17,8 @@ export const routes = [
   '/proposal',
   '/experiences',
   '/command',
+  '/mission-control',
+  '/opportunity',
   '/studio',
   '/estimate',
   '/radar',

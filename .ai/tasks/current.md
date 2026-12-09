@@ -674,3 +674,39 @@ Verification:
 Remaining:
 - Further LCP work would require deeper render-path optimization or removing the intro animation.
 - Backend environment variables remain absent.
+
+## Progress — Mission Control, Opportunity Mapper and performance pass (2026-12-09)
+
+Implemented:
+- Expanded Command Center into AETHERON Mission Control with nine connected domains
+  (AI, ML, FinTech, Cloud, Software, Data, Automation, Security, Transformation).
+- Added `/mission-control` alias and updated navigation, search, sitemap and SEO.
+- Added `/opportunity` AI Opportunity Mapper: three-step rule-based assessment,
+  priority opportunities, capabilities, technologies, roadmap, downloadable report
+  and contact-form handoff. No AI model is called.
+- Expanded Architecture Explorer from five to nine layers, adding authentication,
+  external integrations, security systems and data communication, plus a reset control.
+- Deferred non-critical client enhancements (motion layer, micro-interactions,
+  assistant, terminal, BrandMorph, SectionRail) to reduce initial main-thread work.
+- Fixed the duplicate `postbuild` script, removed unused `@vercel/og`, added direct
+  `sharp` dependency for the OG image endpoint.
+- Fixed home-thinking contrast by moving the decorative index to a pseudo-element
+  and removing opacity from the panel entrance animation.
+
+Verification:
+- `npm run build` passes; 58 routes prerendered.
+- Local Lighthouse homepage: Performance 95, Accessibility 100, Best Practices 96,
+  SEO 100; LCP 2.9s, FCP 1.1s, TBT 0ms, CLS 0 (best of two runs; the other run
+  scored 93 with the same LCP).
+- CDP interaction checks: Opportunity Mapper report generated, Mission Control
+  shows nine nodes and updates the panel, Architecture Explorer shows nine layers
+  and trace/reset work, Automation Playground completes five nodes.
+- Hydration warnings in local preview are caused by Vite preview serving the root
+  HTML for extensionless routes; production Vercel serves the prerendered route
+  files. Production verification is required after deployment.
+
+Risks and handoff:
+- LCP remains 2.9s in simulated mobile throttling, above the 2.5s target.
+- Backend environment variables remain absent; forms, portal, admin, booking and
+  assistant endpoints still report `not_configured`.
+- No GitHub remote is configured; commit is local only and deployment is CLI-based.
