@@ -73,6 +73,26 @@ Production `/opportunity`, mobile:
 - LCP: 2.0s
 - Accessibility, Best Practices and SEO: 100
 
+Production homepage after the motion upgrade, mobile:
+
+- Performance: 90
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
+- LCP: 3.6s
+- CLS: 0
+- TBT: 0ms
+
+Production `/experiences` after the motion upgrade, mobile:
+
+- Performance: 98
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
+- LCP: 1.9s
+- CLS: 0
+- TBT: 0ms
+
 ## Interaction checks
 
 - Opportunity Mapper: context, challenge and outcome steps generate a report; the download control is present.

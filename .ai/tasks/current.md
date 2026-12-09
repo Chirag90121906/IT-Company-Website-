@@ -739,3 +739,8 @@ Verification:
   glare/tilt were checked in the local preview.
 - The preview browser pauses CSS animations, so motion smoothness was not observed;
   final states and computed styles were checked.
+- Production mobile Lighthouse: homepage Performance 90, LCP 3.6s, CLS 0,
+  TBT 0ms; `/experiences` Performance 98, LCP 1.9s, CLS 0, TBT 0ms.
+  Accessibility, Best Practices and SEO are 100 on both.
+- Production console: no errors on `/` or `/experiences`.
+- Production deployment: https://project1-gamma-topaz.vercel.app/
