@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { AlertCircle, ArrowUpRight, CalendarDays, Check, Clock, Loader2 } from 'lucide-react'
 import { bookingTimezones, meetingPurposes, slotsForDate, upcomingDates } from '../data/booking'
@@ -8,12 +8,17 @@ type Status = 'idle' | 'sending' | 'success' | 'error'
 export function BookingExperience() {
   const dates = useMemo(() => upcomingDates(), [])
   const [date, setDate] = useState(dates[0]?.value ?? '')
-  const [timezone, setTimezone] = useState(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC')
+  const [timezone, setTimezone] = useState('UTC')
   const [slot, setSlot] = useState('')
   const [form, setForm] = useState({ name: '', email: '', company: '', purpose: meetingPurposes[0], notes: '', website: '' })
   const [status, setStatus] = useState<Status>('idle')
   const [message, setMessage] = useState('')
   const [calendarUrl, setCalendarUrl] = useState('')
+
+  useEffect(() => {
+    const resolved = Intl.DateTimeFormat().resolvedOptions().timeZone
+    if (resolved) setTimezone(resolved)
+  }, [])
 
   const timeZoneOptions = bookingTimezones.includes(timezone) ? bookingTimezones : [timezone, ...bookingTimezones]
   const slots = useMemo(() => slotsForDate(date, timezone), [date, timezone])
