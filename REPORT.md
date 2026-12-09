@@ -16,9 +16,9 @@
 - Removed intro and theme hydration mismatches by applying stored preferences after mount.
 - Moved React 19 hoisted metadata into `<head>` so crawlers and Lighthouse see titles, descriptions, canonical URLs and social tags.
 
-## Lighthouse homepage (mobile, simulated)
+## Lighthouse results
 
-Best of two local runs after the performance pass:
+Local homepage, best of two runs:
 
 - Performance: 95
 - Accessibility: 100
@@ -29,7 +29,28 @@ Best of two local runs after the performance pass:
 - TBT: 0ms
 - CLS: 0
 
-The second run scored Performance 93 with the same LCP. Results vary between runs.
+Production homepage, mobile:
+
+- Performance: 87
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
+- LCP: 3.8s
+- FCP: 1.6s
+- TBT: 0ms
+- CLS: 0
+
+Production homepage, desktop runs varied:
+
+- Performance: 83–97
+- LCP: 2.1s
+- Accessibility, Best Practices and SEO: 100
+
+Production `/opportunity`, mobile:
+
+- Performance: 96–99
+- LCP: 2.0s
+- Accessibility, Best Practices and SEO: 100
 
 ## Interaction checks
 
@@ -37,10 +58,12 @@ The second run scored Performance 93 with the same LCP. Results vary between run
 - Mission Control: nine nodes render; selecting a node updates the detail panel.
 - Architecture Explorer: nine layers render; trace and reset work.
 - Automation Playground: the sample workflow completes five nodes and shows the output.
+- No uncaught exceptions during the production interaction run.
+- Opportunity Mapper has no horizontal overflow at 320, 390, 768 and 1440 px.
 
 ## Remaining issues
 
-- LCP remains 2.9s in simulated mobile throttling, above the 2.5s target. The main contributor is main-thread work during the hero render.
+- Production mobile LCP is 3.8s, above the 2.5s target. The main contributors are server response time and font/main-thread work during the hero render.
+- Production mobile Performance is 87, below the 95 target. Local Performance reached 95.
 - Backend environment variables are not configured, so enquiry, newsletter, booking, admin, portal, and AI features remain unconfigured or report `not_configured`.
 - No local Git remote is configured, so changes are committed locally only.
-- Local Vite preview serves the root HTML for extensionless routes, which causes hydration warnings. Production Vercel serves the prerendered route files; production verification is required after deployment.

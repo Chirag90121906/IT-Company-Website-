@@ -696,16 +696,21 @@ Implemented:
   included in the static HTML instead of empty Suspense fallbacks.
 
 Verification:
-- `npm run build` passes; 58 routes prerendered.
+- `npm run build` passes; 58 routes prerendered with full lazy-route content.
 - Local Lighthouse homepage: Performance 95, Accessibility 100, Best Practices 96,
   SEO 100; LCP 2.9s, FCP 1.1s, TBT 0ms, CLS 0 (best of two runs; the other run
   scored 93 with the same LCP).
-- CDP interaction checks: Opportunity Mapper report generated, Mission Control
-  shows nine nodes and updates the panel, Architecture Explorer shows nine layers
-  and trace/reset work, Automation Playground completes five nodes.
-- Hydration warnings in local preview are caused by Vite preview serving the root
-  HTML for extensionless routes; production Vercel serves the prerendered route
-  files. Production verification is required after deployment.
+- Production mobile homepage: Performance 87, Accessibility 100, Best Practices
+  100, SEO 100; LCP 3.8s, FCP 1.6s, TBT 0ms, CLS 0.
+- Production desktop homepage runs varied from Performance 83 to 97; LCP 2.1s.
+- Production `/opportunity` mobile: Performance 96–99, LCP 2.0s, Accessibility,
+  Best Practices and SEO 100.
+- CDP production interaction checks: Opportunity Mapper report generated, Mission
+  Control shows nine nodes and updates the panel, Architecture Explorer shows nine
+  layers and trace/reset work, Automation Playground completes five nodes. No
+  uncaught exceptions.
+- Opportunity Mapper has no horizontal overflow at 320, 390, 768 and 1440 px.
+- Production deployment: https://project1-gamma-topaz.vercel.app/
 
 Risks and handoff:
 - LCP remains 2.9s in simulated mobile throttling, above the 2.5s target.
