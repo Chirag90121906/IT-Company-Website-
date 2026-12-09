@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /portal
-Disallow: /api/
-Sitemap: https://project1-gamma-topaz.vercel.app/sitemap.xml
