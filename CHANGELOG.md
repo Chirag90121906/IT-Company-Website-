@@ -18,6 +18,7 @@
 - Fixed the duplicate `postbuild` script, removed unused `@vercel/og`, and added `sharp` as a direct dependency.
 - Fixed home-thinking contrast by moving the decorative index to a pseudo-element and removing opacity from the panel entrance animation.
 - Switched prerendering to `renderToPipeableStream` so lazy route components are included in the static HTML instead of rendering empty Suspense fallbacks.
+- Removed hydration mismatches from the intro and theme bootstrap by starting both from a server-safe state and applying the stored preference after mount.
 
 ## Earlier
 

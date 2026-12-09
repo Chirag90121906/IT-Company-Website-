@@ -13,6 +13,7 @@
 - Architecture Explorer with nine layers and a reset control.
 - Deferred non-critical client enhancements to reduce initial main-thread work.
 - Switched prerendering to `renderToPipeableStream` so lazy route components are included in the static HTML.
+- Removed intro and theme hydration mismatches by applying stored preferences after mount.
 
 ## Lighthouse homepage (mobile, simulated)
 

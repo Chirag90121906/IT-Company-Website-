@@ -27,8 +27,15 @@ function shouldShowIntro() {
  * the page for longer than ~1.7 seconds.
  */
 export function CinematicIntro() {
-  const [visible, setVisible] = useState(shouldShowIntro)
+  // Start hidden so the server HTML and the first client render match. The
+  // session check runs after hydration, which also keeps the intro off the
+  // critical rendering path.
+  const [visible, setVisible] = useState(false)
   const [leaving, setLeaving] = useState(false)
+
+  useEffect(() => {
+    setVisible(shouldShowIntro())
+  }, [])
 
   useEffect(() => {
     if (!visible) return

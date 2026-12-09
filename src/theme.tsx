@@ -49,7 +49,11 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(initialTheme)
+  // Keep the first client render identical to the server render. The inline
+  // bootstrap in index.html has already applied the stored/system theme to the
+  // document, so this state only needs to catch up after hydration.
+  const [theme, setThemeState] = useState<Theme>('dark')
+  const [ready, setReady] = useState(false)
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next)
@@ -65,8 +69,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme, setTheme])
 
   useEffect(() => {
-    applyTheme(theme)
-  }, [theme])
+    setThemeState(initialTheme())
+    setReady(true)
+  }, [])
+
+  useEffect(() => {
+    if (ready) applyTheme(theme)
+  }, [theme, ready])
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: light)')
