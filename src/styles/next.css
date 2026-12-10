@@ -3126,6 +3126,7 @@
 .brand-morph-shape-2 { animation: brandMorphB 15s ease-in-out infinite; opacity: 0.28; }
 .brand-morph-shape-3 { animation: brandMorphC 18s ease-in-out infinite; opacity: 0.2; }
 .brand-morph-shape-4 { animation: brandMorphD 21s ease-in-out infinite; opacity: 0.16; }
+.brand-morph.is-offscreen .brand-morph-shape { animation-play-state: paused; }
 
 .brand-morph-ring { fill: none; stroke: var(--line); stroke-width: 1; }
 .brand-morph-ring.is-inner { stroke-dasharray: 4 8; }

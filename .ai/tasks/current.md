@@ -880,3 +880,48 @@ Verification:
 - Verified `refs/heads/main` resolves to `9c5d8161248ce2496af09f7507ef033219915308`, matching the local commit.
 - Verified `README.md` contains the production preview link.
 - Build passed before push; working tree was clean immediately after publication.
+
+## Homepage hero and Signature Identity refinement (2026-12-10)
+
+### Design decision
+
+- Preserve the existing Aetheron dark palette, Manrope typography, mint-to-blue
+  hero gradient, orbital illustration and morphing identity artwork. Fix the
+  compressed line metrics and legacy outline conflict; give the signature
+  section a fuller two-column composition and reduce the transition into the
+  adjacent homepage section. The user authorized publication to GitHub and
+  Vercel.
+
+### Delivered
+
+- Removed the hero gradient word's inherited italic outline treatment and
+  increased responsive line-height while retaining its size and two-line form.
+- Enlarged and rebalanced the Signature Identity heading, supporting copy and
+  SVG; reduced its outer padding and the following homepage section's top gap.
+- Kept the morphing mark interactive while limiting pointer work to the visual,
+  applying tilt via animation-frame CSS updates and pausing off-screen paths.
+
+### Verified
+
+- `npm run build`: passed; TypeScript, Vite production build and prerender of
+  all 58 routes completed.
+- `git diff --check`: passed.
+- Production preview rendered at 1920×1080, 1600×900, 1440×900, 1366×768,
+  1280×800, 1024×768, 810×781, 768×1024, 390×844 and 360×800. No horizontal
+  overflow, heading clipping or hero-column overlap; the gradient has no
+  text-stroke at any tested breakpoint.
+- At 1440×900, the Signature Identity heading measured 73px, copy 19px and SVG
+  520px; at 390×844, heading 42px, copy 17px and SVG 342px. No title overflow.
+- Security module selection updates the orbital readout; Signature Identity
+  tilt responds to pointer movement, resets on pointer exit, pauses off-screen
+  and respects reduced-motion preference.
+- Inspected production-preview screenshots at desktop hero, mobile hero and
+  Signature Identity; the following section begins without the former oversized
+  gap.
+
+### Release status
+
+- The Vercel CLI is available through `npx`; `npx --yes vercel whoami`
+  authenticated and `.vercel/project.json` links the existing `project1`.
+- Production deployment and publication of the final updates to GitHub `main`
+  remain pending.

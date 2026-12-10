@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 import { prefersReducedMotion } from '../lib/motion'
 
 const shapes = [
@@ -9,22 +10,48 @@ const shapes = [
 ]
 
 export function BrandMorph() {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 })
-  const reduced = prefersReducedMotion()
+  const sectionRef = useRef<HTMLElement | null>(null)
+  const stageRef = useRef<HTMLDivElement | null>(null)
+  const frameRef = useRef<number | null>(null)
 
   useEffect(() => {
-    if (reduced) return
-    const update = (event: MouseEvent) => {
-      const x = (event.clientX / window.innerWidth - 0.5) * 12
-      const y = (event.clientY / window.innerHeight - 0.5) * 12
-      setTilt({ x, y })
+    const section = sectionRef.current
+    if (!section) return
+    let observer: IntersectionObserver | undefined
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry) section.classList.toggle('is-offscreen', !entry.isIntersecting)
+      })
+      observer.observe(section)
     }
-    window.addEventListener('mousemove', update, { passive: true })
-    return () => window.removeEventListener('mousemove', update)
-  }, [reduced])
+    return () => {
+      observer?.disconnect()
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current)
+    }
+  }, [])
+
+  const updateTilt = (x: number, y: number) => {
+    const stage = stageRef.current
+    if (!stage) return
+    if (frameRef.current !== null) cancelAnimationFrame(frameRef.current)
+    frameRef.current = requestAnimationFrame(() => {
+      stage.style.setProperty('--bm-x', `${x.toFixed(2)}deg`)
+      stage.style.setProperty('--bm-y', `${y.toFixed(2)}deg`)
+      frameRef.current = null
+    })
+  }
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || prefersReducedMotion()) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 12
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 12
+    updateTilt(x, y)
+  }
 
   return (
-    <section className="brand-morph section-pad" aria-labelledby="brand-morph-title">
+    <section ref={sectionRef} className="brand-morph section-pad" aria-labelledby="brand-morph-title">
       <div className="section-kicker">
         <span>00 / SIGNATURE IDENTITY</span>
         <span>MORPHING BRAND SYSTEM</span>
@@ -42,8 +69,10 @@ export function BrandMorph() {
           </p>
         </div>
         <div
+          ref={stageRef}
           className="brand-morph-stage"
-          style={{ '--bm-x': `${tilt.x}deg`, '--bm-y': `${tilt.y}deg` } as React.CSSProperties}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={() => updateTilt(0, 0)}
         >
           <svg viewBox="0 0 320 320" role="img" aria-label="Aetheron brand symbol surrounded by morphing geometric shapes">
             <defs>
