@@ -26,6 +26,7 @@ import './styles/opportunity.css'
 import './styles/motion-system.css'
 import './styles/portfolio.css'
 import './styles/motion-advanced.css'
+import './styles/content-audit.css'
 
 const rootElement = document.getElementById('root')!
 const app = <React.StrictMode><ThemeProvider><BrowserRouter><App /></BrowserRouter></ThemeProvider></React.StrictMode>

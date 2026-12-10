@@ -500,11 +500,11 @@ function Console() {
   )
 }
 
-export function CommandCenter() {
+export function CommandCenter({ view = 'all' }: { view?: 'all' | 'universe' | 'catalogue' }) {
   return (
     <div className="command-page">
-      <Universe />
-      <Console />
+      {view !== 'catalogue' && <Universe />}
+      {view !== 'universe' && <Console />}
       <section className="command-next section-pad">
         <div>
           <span className="eyebrow">NEXT / PUT THE MAP TO WORK</span>

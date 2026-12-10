@@ -15,7 +15,7 @@ const sections: NavSection[] = [
       { label: 'Capabilities', to: '/services', description: 'Eleven connected disciplines, brought together around one problem.' },
       { label: 'Our process', to: '/process', description: 'Seven stages from the first question to ongoing improvement.' },
       { label: 'Technology ecosystem', to: '/technology', description: 'Tools chosen for fit, longevity and context.' },
-      { label: 'Mission Control', to: '/mission-control', description: 'The digital universe and the working catalogue in one view.' },
+      { label: 'Mission Control', to: '/mission-control', description: 'A connected map of nine domains and their capabilities.' },
       { label: 'AI Opportunity Mapper', to: '/opportunity', description: 'Map challenges and outcomes to opportunities and a starting roadmap.' },
       { label: 'Solution Studio', to: '/studio', description: 'Configure a project brief and generate a reference blueprint.' },
       { label: 'Experiences', to: '/experiences', description: 'The six-stage idea journey, digital fingerprint and decision lab.' },

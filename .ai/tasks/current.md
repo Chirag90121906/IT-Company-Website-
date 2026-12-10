@@ -813,3 +813,63 @@ Verification:
   applying the visitor timezone after mount.
 - Production deployment: https://project1-gamma-topaz.vercel.app/
 - No GitHub remote is configured, so the commits remain local.
+
+## Homepage hero redesign and GitHub handoff (2026-12-09–10)
+
+- Reworked the existing `HeroExperience` composition without replacing its
+  interactive orbital illustration or adding animation dependencies.
+- Set responsive headline sizing with `clamp()`, applied the mint-to-blue
+  gradient across “in motion,” enlarged the desktop orbital/core, and balanced
+  the two-column layout around the existing description, CTAs and capability
+  tags.
+- Kept a natural stacked layout for tablet/mobile, aligned desktop heroes to
+  the viewport, and retained reduced-motion handling.
+
+### Verification
+
+- `npm run build` passes and prerenders 58 routes.
+- Playwright layout checks at 1920×1080, 1600×900, 1440×900, 1366×768,
+  1280×800, 1024×768, 810×781, 768×1024, 390×844 and 360×800: heading fits,
+  desktop columns do not overlap, CTAs align at 1024px and wider tested desktop
+  sizes, and no horizontal overflow occurs.
+- Orbital Security selection updates the readout; reduced-motion mode disables
+  orbit animation.
+- Vercel production deployment is Ready; production homepage and `/work`,
+  `/work/northstar-care`, `/lab` and `/estimate` return HTTP 200. Production
+  hero measured 109px at 1440×900 with the hero ending at the viewport edge.
+
+### Risks and handoff
+
+- User supplied `https://github.com/Chirag90121906/IT-Company-Website-.git`;
+  it is a public, empty repository with `main` as its default branch.
+- Updated the README with the live Vercel URL and setup/deployment requirements;
+  `.gitignore` now excludes `.env.*` while allowing the placeholder
+  `.env.example`.
+- Checked tracked files and history for credential-file names and common secret
+  patterns; only `.env.example` matched. Build output, `node_modules`, and local
+  Vercel metadata are ignored/untracked.
+- GitHub CLI was installed, but browser authorization was not completed; the
+  user declined the latest device-authorization prompt. No remote was added, no
+  commit was created, and nothing was pushed. Resume after user completes
+  `gh auth login --web --hostname github.com --git-protocol https`.
+- The worktree also contains existing uncommitted changes outside this hero
+  update; leave them untouched unless the user confirms they should be included.
+
+## GitHub publication handoff (2026-12-10)
+
+- User explicitly authorized publishing the full project to
+  `https://github.com/Chirag90121906/IT-Company-Website-.git` and requested the
+  Vercel preview link in the repository. The README already contains the live
+  URL `https://project1-gamma-topaz.vercel.app/`.
+- Confirmed the remote repository has no refs yet. Added it locally as `origin`.
+- `npm run build` passes, including prerendering 58 routes; `git diff --check`
+  passes. Ignored local build output, dependencies, Vercel metadata and local
+  environment files were not staged.
+- Committed all non-ignored workspace changes on
+  `feature/aetheron-upgrade` as `3dbc7e6` (`feat: refine Aetheron hero and
+  navigation`).
+- Initial push to `main` cannot authenticate: `gh auth status` reports no
+  GitHub session and noninteractive HTTPS push reports no password. A GitHub
+  device authorization is now pending at `https://github.com/login/device`.
+- Next: finish the requested device authorization, push `HEAD` to `origin/main`,
+  then verify the remote commit and repository README. No push has succeeded yet.

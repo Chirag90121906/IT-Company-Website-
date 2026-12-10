@@ -125,8 +125,10 @@ export function HeroExperience() {
         <h1>
           <span className="hero-line"><Words text="Intelligence" /></span>
           <span className="hero-line">
-            <Words text="in" offset={1} />{' '}
-            <span className="outline-word"><Words text="motion." offset={2} /></span>
+            <span className="outline-word">
+              <Words text="in" offset={1} />{' '}
+              <Words text="motion." offset={2} />
+            </span>
           </span>
         </h1>
 

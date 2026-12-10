@@ -1,65 +1,74 @@
 # Aetheron
 
-A dark-first fictional technology company website built as a responsive React and TypeScript demonstration. The brand, teams, testimonials, articles, job listings, clients, and project case studies are illustrative. Contact, career, and newsletter forms validate locally and do not submit data.
+Aetheron is a fictional technology-company demonstration website built with
+React, TypeScript and Vite. Its brand, case studies, testimonials, articles,
+roles, client portal data and company details are illustrative. Read
+[PLACEHOLDERS.md](./PLACEHOLDERS.md) before reusing or presenting the content.
 
-## Stack
+**Live website:** [https://project1-gamma-topaz.vercel.app/](https://project1-gamma-topaz.vercel.app/)
 
-- React, TypeScript, Vite
-- React Router
-- Lucide React
-- React Hook Form and Zod
-- CSS custom properties and responsive styles
+## Requirements
+
+- Node.js 20.19+ or 22.12+
+- npm
 
 ## Run locally
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-Production build and preview:
+Create and preview a production build:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-## Routes
+`npm run build` type-checks and builds the Vite frontend, then prerenders the
+site routes to `dist/`. Vercel deployment settings, API route rewrites, security
+headers and cache rules are in [vercel.json](./vercel.json).
 
-- `/` Home
-- `/about` About
-- `/services` Services overview
-- `/services/:slug` Ten service detail pages
-- `/technology` Technology ecosystem
-- `/industries` Industries served
-- `/work` Filterable fictional case studies
-- `/work/:slug` Project detail pages
-- `/process` Interactive development journey
-- `/blog` Searchable, filterable journal
-- `/blog/:slug` Article pages
-- `/careers` Filterable sample vacancies and general interest form
-- `/careers/:slug` Sample job details and application form
-- `/contact` Project enquiry form
-- `/privacy`, `/terms`, and a custom not-found view
+## Features
 
-## Project structure
+- Responsive homepage with an interactive orbital technology illustration.
+- Service, industry, work, process, editorial, careers and legal pages.
+- Technology stack, architecture explorer, project estimator and interactive
+  demonstration lab.
+- Optional Vercel API routes for inquiries, booking, applications, assistant
+  responses and client/admin portals.
+- Supabase schema in [supabase/schema.sql](./supabase/schema.sql).
 
-```text
-src/
-  App.tsx            Routes, page compositions, and interactive views
-  data/siteContent.ts Content for services, projects, articles, industries, roles
-  forms.ts           Zod schemas and shared form types
-  main.tsx           React entry point and router
-  style.css          Brand system, page layouts, and responsive behavior
-public/
-  robots.txt
-  sitemap.xml
+## Environment configuration
+
+Copy `.env.example` to `.env.local` for local work and add only credentials for
+services you have configured. Never commit `.env.local`, production credentials,
+or service-role keys. Add production secrets in Vercel Project Settings. API
+features return an explicit unconfigured response until their required settings
+are supplied; details and integration status are in
+[docs/premium-transformation.md](./docs/premium-transformation.md).
+
+The public demo may run without backend credentials. Do not treat demo forms,
+sample records or fictional content as real customer services or business data.
+
+## Deploy to Vercel
+
+Import the repository into Vercel or deploy with the Vercel CLI. The project is
+configured for:
+
+- Install: `npm ci`
+- Build: `npm run build`
+- Output: `dist`
+
+Client-side routes are rewritten to the SPA entry point while `/api/*` requests
+remain Vercel Functions.
+
+## Repository checks
+
+```sh
+npm run build
 ```
 
-## Backend integration
-
-Form schemas live in `src/forms.ts`. Replace the local success handlers in `App.tsx` with API calls from a service module. Keep validation on both client and server, add spam protection, and connect file upload to a secure storage service before accepting real applications. The current contact address and canonical domain use reserved `.example` placeholders.
-
-## Deployment
-
-Build the project with `npm run build` and deploy the generated `dist/` directory to a static host configured to serve `index.html` for application routes. Before launch, replace the reserved canonical domain and sitemap URLs with the production domain and review all demonstration content, privacy terms, contact details, and integrations.
+The generated directories `dist/`, `dist-ssr/`, `node_modules/`, and local
+Vercel settings are excluded from version control.

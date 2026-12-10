@@ -1,0 +1,88 @@
+/* Content audit: page-specific detail blocks and tighter editorial spacing. */
+
+.service-problem-list {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+
+.service-problem-list li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.service-problem-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--mint);
+  border-radius: 50%;
+  background: rgba(163, 255, 203, 0.18);
+}
+
+.service-problem h3 {
+  margin-top: 4px;
+}
+
+@media (min-width: 651px) {
+  .page-hero {
+    padding-top: 150px;
+    padding-bottom: 64px;
+  }
+
+  .service-breakdown,
+  .service-method,
+  .service-delivery {
+    padding-top: 92px;
+    padding-bottom: 92px;
+  }
+
+  .service-detail {
+    padding-bottom: 84px;
+  }
+
+  .work-section {
+    padding-top: 92px;
+    padding-bottom: 100px;
+  }
+
+  .case-study {
+    padding-bottom: 96px;
+  }
+
+  .job-detail {
+    padding-bottom: 92px;
+  }
+
+  .industry-detail {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+
+  .mission-section,
+  .about-snapshot,
+  .values,
+  .philosophy-section,
+  .team-section,
+  .culture-section,
+  .impact,
+  .gpresence,
+  .recognition {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+@media (max-width: 650px) {
+  .service-problem-list li {
+    font-size: 14px;
+  }
+}

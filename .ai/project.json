@@ -17,11 +17,12 @@
   "designDocuments": [],
   "externalReferences": [
     "Existing Vercel project: project1",
-    "Production URL: https://project1-gamma-topaz.vercel.app/"
+    "Production URL: https://project1-gamma-topaz.vercel.app/",
+    "GitHub repository: https://github.com/Chirag90121906/IT-Company-Website-.git"
   ],
   "deferrals": [
-    "No local Git repository or remote is available; commit and push are not possible from this workspace.",
+    "GitHub publication is authorized; finish the pending device authorization before pushing the local commit to main.",
     "Backend environment variables are absent, so email, Supabase, OpenAI, admin, booking and portal integrations remain unconfigured."
   ],
-  "notes": "Plain CSS design system. Existing Vercel project is deployed with the Vercel CLI. The current task scope is the advanced website transformation and production deployment."
+  "notes": "Plain CSS design system. Existing Vercel project is deployed with the Vercel CLI. The current handoff is to publish the existing local project history and all workspace changes to the user-supplied GitHub repository."
 }
