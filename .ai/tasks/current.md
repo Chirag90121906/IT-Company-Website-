@@ -923,5 +923,11 @@ Verification:
 
 - The Vercel CLI is available through `npx`; `npx --yes vercel whoami`
   authenticated and `.vercel/project.json` links the existing `project1`.
-- Production deployment and publication of the final updates to GitHub `main`
-  remain pending.
+- Published to GitHub `main` as `974d6b6e317b51c51166e949e6254168766ed216`;
+  verified `refs/heads/main` points to that commit.
+- Vercel production deployment `dpl_5dB74gsEQJjqwoti9Czo4aQskLcc` is Ready and
+  aliased to https://project1-gamma-topaz.vercel.app/.
+- Production browser checks at 1440×900 and 390×844 confirmed responsive
+  heading and Signature Identity sizing, no overflow and no gradient text
+  stroke. Unauthenticated HTTP checks returned 200 for `/`, `/work`,
+  `/work/northstar-care`, `/lab`, `/estimate` and `/contact`.
