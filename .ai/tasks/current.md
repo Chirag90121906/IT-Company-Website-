@@ -873,3 +873,10 @@ Verification:
   device authorization is now pending at `https://github.com/login/device`.
 - Next: finish the requested device authorization, push `HEAD` to `origin/main`,
   then verify the remote commit and repository README. No push has succeeded yet.
+
+## GitHub publication completion (2026-12-10)
+
+- GitHub device authorization completed. Push to `origin/main` succeeded.
+- Verified `refs/heads/main` resolves to `9c5d8161248ce2496af09f7507ef033219915308`, matching the local commit.
+- Verified `README.md` contains the production preview link.
+- Build passed before push; working tree was clean immediately after publication.

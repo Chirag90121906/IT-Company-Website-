@@ -21,8 +21,7 @@
     "GitHub repository: https://github.com/Chirag90121906/IT-Company-Website-.git"
   ],
   "deferrals": [
-    "GitHub publication is authorized; finish the pending device authorization before pushing the local commit to main.",
     "Backend environment variables are absent, so email, Supabase, OpenAI, admin, booking and portal integrations remain unconfigured."
   ],
-  "notes": "Plain CSS design system. Existing Vercel project is deployed with the Vercel CLI. The current handoff is to publish the existing local project history and all workspace changes to the user-supplied GitHub repository."
+  "notes": "Plain CSS design system. Existing Vercel project is deployed with the Vercel CLI. The complete workspace is committed to the user-supplied GitHub repository main branch."
 }
